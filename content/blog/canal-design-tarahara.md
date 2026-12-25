@@ -44,7 +44,7 @@ The canal has to carry more than that, because some water is lost on the way.
 
 Tarahara is in the same district as part of the Sunsari Morang Irrigation Scheme, the largest in Nepal, designed to irrigate 68,000 hectares from the Koshi River.
 
-![A long concrete intake with many gates beside a river, with forested hills behind](/images/blog/chatara-irrigation-headworks.jpg "The intake of the Sunsari Morang Irrigation Scheme on the Koshi River in the dry season. Cropped from Figure 6 in Kaini et al. (2024), CC BY.")
+![A long concrete intake with many gates beside a river, with forested hills behind](/images/blog/chatara-irrigation-headworks.jpg "The intake of the Sunsari Morang Irrigation Scheme on the Koshi River. The arrow shows the direction of flow. Cropped from Figure 6 in Kaini et al. (2024), CC BY.")
 
 A 2024 study measured what its main canal can carry today.[^smis] Silt and weeds have reduced it well below the original design.
 
