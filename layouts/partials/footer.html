@@ -3,7 +3,8 @@
   <div class="wrap">
     <h2>Get in touch</h2>
     <p class="lead">{{ $p.contact }}</p>
-    <p><a class="mail" href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
+    {{- $m := split $p.email "@" }}
+    <p aria-live="polite"><a class="mail" href="#contact" data-mail="show" {{ with partial "mail-data.html" . }}data-u="{{ index . 0 }}" data-d="{{ index . 1 }}"{{ end }}>Show email: {{ substr (index $m 0) 0 1 }}•••••@{{ index $m 1 }}</a></p>
     <ul class="links">
       {{- range $p.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .name }}</a></li>{{ end }}
       <li><a href="{{ "blog/index.xml" | relURL }}">RSS feed</a></li>

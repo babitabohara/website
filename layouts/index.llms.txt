@@ -33,7 +33,7 @@
 
 ## Contact
 
-- Email: {{ $p.email }}
+- Website, contact section: {{ site.BaseURL }}#contact
 {{- range $p.links }}
 - {{ .name }}: {{ .url }}
 {{- end }}

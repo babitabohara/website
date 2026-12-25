@@ -7,7 +7,7 @@
   {{- $knows := slice }}{{ range $p.skills }}{{ $knows = $knows | append .items }}{{ end -}}
   {{- $now := index hugo.Data.experience 0 -}}
   {{- $alum := slice }}{{ range hugo.Data.education.education }}{{ $alum = $alum | append (dict "@type" "EducationalOrganization" "name" .org) }}{{ end -}}
-  {{- $person := dict "@type" "Person" "@id" $id "name" $p.name "url" $base "image" ($p.photo | absURL) "jobTitle" $p.jobTitle "description" .desc "sameAs" $same "knowsAbout" $knows "alumniOf" $alum "email" (printf "mailto:%s" $p.email)
+  {{- $person := dict "@type" "Person" "@id" $id "name" $p.name "url" $base "image" ($p.photo | absURL) "jobTitle" $p.jobTitle "description" .desc "sameAs" $same "knowsAbout" $knows "alumniOf" $alum
     "hasOccupation" (dict "@type" "Occupation" "name" $now.role) "worksFor" (dict "@type" "Organization" "name" $now.org)
     "homeLocation" (dict "@type" "Place" "address" (dict "@type" "PostalAddress" "addressLocality" $p.location.place "addressRegion" $p.location.region "addressCountry" $p.location.country)) -}}
   {{- $graph = $graph | append $person (dict "@type" "WebSite" "@id" (printf "%s#website" $base) "url" $base "name" $p.name "inLanguage" "en" "publisher" (dict "@id" $id)) (dict "@type" "ProfilePage" "url" $base "name" $p.seoTitle "dateModified" ($g.Lastmod.Format "2006-01-02") "mainEntity" (dict "@id" $id)) -}}

@@ -5,7 +5,7 @@
     <h1><span class="greeting">{{ $p.greeting }}</span> {{ $p.headline }}</h1>
     <p class="lead">{{ $p.intro }}</p>
     <div class="actions">
-      <a class="button" href="mailto:{{ $p.email }}">Email me</a>
+      <a class="button" href="#contact" data-mail="open" {{ with partial "mail-data.html" . }}data-u="{{ index . 0 }}" data-d="{{ index . 1 }}"{{ end }}>Email me</a>
       {{ with $p.cv }}<a class="button quiet" href="{{ . | relURL }}" download>Download CV</a>{{ end }}
       {{ range first 2 $p.links }}<a class="text-link" href="{{ .url }}" rel="me noopener">{{ .name }}</a>{{ end }}
     </div>

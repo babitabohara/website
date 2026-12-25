@@ -12,4 +12,13 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && nav.classList.contains('open')) { set(false); btn.focus(); }
   });
+  function back(text) { return text.split('').reverse().join(''); }
+  document.querySelectorAll('[data-mail]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.protocol === 'mailto:') return;
+      var address = back(a.dataset.u) + String.fromCharCode(64) + back(a.dataset.d);
+      a.href = 'mail' + 'to:' + address;
+      if (a.dataset.mail === 'show') { e.preventDefault(); a.textContent = address; }
+    });
+  });
 })();
