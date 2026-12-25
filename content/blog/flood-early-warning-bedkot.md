@@ -5,6 +5,10 @@ updated: 2026-12-25
 period: "About my work on the SMART Project, July 2025 to May 2026"
 description: "What the evidence says about flood warnings in Nepal, and how the SMART Project put it into practice in the Chaudhar basin."
 tags: ["Early warning", "Disaster risk reduction", "Citizen science"]
+keypoints:
+  - "The SMART Project trained 23 citizen scientists in Bedkot, Kanchanpur, to measure rainfall with low-cost gauges."
+  - "In August 2025, rainfall in the same municipality ranged from under 250 mm to 421 mm, so one station is not enough."
+  - "A radar level sensor on the Radha River and agreed early action procedures turn measurements into warnings people can use."
 ---
 
 From July 2025 to May 2026 I was a Field Officer with the Institute of Himalayan Risk Reduction (IHRR), working on flood early warning in Bedkot Municipality, Kanchanpur. The project was called SMART: Spatial Monitoring and Anticipatory Response Technologies. NetHope was the donor. This post sets our work beside what research says about flood warnings in Nepal.

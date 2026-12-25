@@ -4,6 +4,10 @@ date: 2025-05-31
 period: "About my final-year team thesis at Purwanchal Campus, May 2025"
 description: "We combined radar and optical satellite images with field visits, and tested three machine learning models on wheat, maize, banana and bare land."
 tags: ["GIS", "Remote sensing", "Machine learning", "Agriculture"]
+keypoints:
+  - "Our 2025 thesis mapped wheat, maize, banana and bare land in Inaruwa, Nepal, from Sentinel-1 and Sentinel-2 images and 173 field samples."
+  - "CART reached 76.6% overall accuracy, Random Forest 76.3% and Support Vector Machine 57.2%."
+  - "Banana was easiest to identify. Bare land was the weakest class."
 ---
 
 Which crops are growing, and where? In Nepal that is still mostly answered by visiting fields. For our final-year thesis, five of us tested whether free satellite images could answer it for a whole municipality.[^thesis]

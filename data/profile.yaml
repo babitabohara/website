@@ -3,6 +3,9 @@ name: "Babita Bohara"
 greeting: "Hi, I’m Babita Bohara"
 headline: "Agricultural engineer working on climate and disaster resilience"
 intro: "I work with communities and local governments in Nepal on early warning systems, disaster preparedness and digital innovation, using GIS, remote sensing and field data."
+jobTitle: "Agricultural Engineer"
+location: {place: "Kanchanpur", region: "Sudurpashchim Province", country: "NP"}
+seoTitle: "Babita Bohara | Agricultural Engineer in Nepal, Climate and Disaster Resilience"
 photo: "/images/babita-bohara.jpg"
 email: "babitabohara0x001@gmail.com"
 cv: "/Babita_Bohara_CV.pdf"        # delete this line to hide the CV button

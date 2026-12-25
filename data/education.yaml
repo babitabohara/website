@@ -2,8 +2,10 @@ education:
   - title: "Bachelor’s in Agricultural Engineering"
     org: "Tribhuvan University, Institute of Engineering, Purwanchal Campus, Dharan"
     dates: "2021 – 2025"
+    logo: {src: "/images/logos/tribhuvan-university.png", name: "Tribhuvan University"}
   - title: "High school"
-    org: "Radiant Secondary School"
+    org: "Radiant Secondary School, Mahendranagar"
+    logo: {src: "/images/logos/radiant-secondary-school.png", name: "Radiant Secondary School"}
 
 training:
   - title: "AI-Native Design Thinking, AI Hackathon Facilitation and Innovation Hub Development"

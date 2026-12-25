@@ -30,7 +30,7 @@ ul{list-style:none}
 a{color:var(--river);text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--water);outline-offset:3px;border-radius:3px}
-img,svg{max-width:100%}
+img,svg{max-width:100%}img{height:auto}
 .wrap{width:min(100% - 2.5rem,70rem);margin-inline:auto}
 .sr,.skip:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip:focus{position:fixed;z-index:20;top:.5rem;left:.5rem;padding:.5rem 1rem;background:var(--bg)}
@@ -49,7 +49,7 @@ nav#nav{display:flex;gap:1.75rem}
 .menu,[data-theme=dark] .moon,html:not([data-theme=dark]) .sun{display:none}
 
 .hero{display:grid;grid-template-columns:1fr auto;gap:clamp(2rem,6vw,5rem);align-items:center;padding-block:clamp(2.5rem,6vw,4.5rem) 2rem}
-.greeting{font:500 1.35rem/1.3 var(--head);color:var(--river);margin-bottom:.75rem}
+.greeting{display:block;font:500 1.35rem/1.3 var(--head);letter-spacing:0;color:var(--river);margin-bottom:.75rem}
 .hero .lead{margin-top:1.25rem}
 .portrait{display:block;width:clamp(15rem,27vw,20rem);height:auto;border-radius:10rem 10rem .5rem .5rem}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.25rem;margin-top:2rem}
@@ -116,6 +116,13 @@ summary{cursor:pointer;color:var(--river);width:fit-content;padding:.3rem 0}
 .timeline .featured>div::before{background:var(--river)}
 .timeline p{margin-top:.35rem;max-width:42rem}
 .nepali,.kind{color:var(--soft)}.featured .kind{color:var(--river);font-weight:600}
+.logos{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}
+.logo{display:grid;place-items:center;width:8.5rem;height:4.5rem;padding:.5rem .7rem;background:#fff;border:1px solid var(--line);border-radius:.4rem}
+.logo img{width:auto;height:auto;max-width:100%;max-height:3.4rem;object-fit:contain}
+@media (max-width:48rem){.logos{margin-bottom:.9rem}}
+.with-logo{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.25rem}
+.with-logo .logo{width:4.75rem;height:4.75rem;padding:.4rem}.with-logo .logo img{max-height:3.8rem}
+.key{margin-bottom:2rem;padding:1.1rem 1.35rem;background:var(--band);border-radius:.4rem}.key h2{font-size:1.2rem}.key ul{list-style:disc;padding-left:1.2rem;margin-top:.5rem}.key li+li{margin-top:.35rem}
 .more{margin-top:.6rem}
 .heading-row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.5rem}
 

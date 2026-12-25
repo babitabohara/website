@@ -1,5 +1,8 @@
 # Newest first. The first three points are always visible; the rest open on click.
 - id: udaan
+  logos:
+    - {src: "/images/logos/heifer-nepal.png", name: "Heifer International Nepal"}
+    - {src: "/images/logos/youth-innovation-lab.png", name: "Youth Innovation Lab"}
   role: "Municipal Innovation Fellow"
   project: "UDAAN Project"
   org: "Heifer Project Nepal / Youth Innovation Lab (Yi-Lab)"
@@ -16,6 +19,8 @@
     - "Facilitate collaboration between local government, educational institutions and youth networks to strengthen digital inclusion and innovation."
 
 - id: ihrr
+  logos:
+    - {src: "/images/logos/ihrr.png", name: "Institute of Himalayan Risk Reduction"}
   post: "/blog/flood-early-warning-bedkot/"
   role: "Field Officer"
   project: "SMART Project"
@@ -35,6 +40,8 @@
     - "Contributed to hydrological analysis and climate monitoring with the Department of Hydrology and Meteorology (DHM) and community-based rain gauge observers."
 
 - id: s4w-nepal
+  logos:
+    - {src: "/images/logos/s4w-nepal.png", name: "S4W-Nepal"}
   post: "/blog/stream-surveys-kathmandu-valley/"
   role: "Research Intern"
   org: "Smartphones For Water Nepal (S4W-Nepal)"

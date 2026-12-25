@@ -5,6 +5,10 @@ updated: 2026-12-25
 period: "About a project from my agricultural engineering degree, December 2024"
 description: "Crop water needs, canal design for 1,600 hectares, and what happened to Nepal's largest irrigation scheme."
 tags: ["Agriculture", "Water"]
+keypoints:
+  - "Crop water need is reference evapotranspiration multiplied by a crop coefficient. Irrigation covers what rain does not."
+  - "Across Terai districts, rice needs about 431 to 802 mm of irrigation per season."
+  - "Nepal’s Sunsari Morang main canal has lost more than half its capacity at 22 km because of silt and weeds."
 ---
 
 If a canal is too small, the fields at the far end go dry. If it is too large, it costs more to build and takes up land. In this project I estimated crop water requirements and designed a canal system for a 1,600-hectare command area in Tarahara, Sunsari. This post explains the method and tests it against published figures from the Terai.

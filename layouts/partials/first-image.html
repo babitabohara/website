@@ -1,0 +1,2 @@
+{{- $u := .Params.image -}}{{- if not $u }}{{ with findRESubmatch `<img src="?([^" >]+)` .Content 1 }}{{ $u = index . 0 1 }}{{ end }}{{ end -}}
+{{- return (($u | default hugo.Data.profile.photo) | absURL) -}}

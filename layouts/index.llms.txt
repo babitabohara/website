@@ -1,0 +1,39 @@
+{{- $p := hugo.Data.profile -}}
+# {{ $p.name }}
+
+> {{ .Description }}
+
+{{ range $p.about }}{{ . }}
+
+{{ end -}}
+## Experience
+{{ range hugo.Data.experience }}
+- {{ .role }}{{ with .project }}, {{ . }}{{ end }}, {{ .org }}, {{ .place }} ({{ .dates }}){{ with .funder }}. {{ . }}{{ end }}
+{{- end }}
+
+## Projects
+{{ range hugo.Data.projects }}
+- {{ .title }}: {{ .text }}
+{{- end }}
+
+## Education
+{{ range hugo.Data.education.education }}
+- {{ .title }}, {{ .org }}{{ with .dates }} ({{ . }}){{ end }}
+{{- end }}
+
+## Skills
+{{ range $p.skills }}
+- {{ .group }}: {{ delimit .items ", " }}
+{{- end }}
+
+## Blog
+{{ range (where site.RegularPages "Section" "blog").ByDate.Reverse }}
+- [{{ partial "title.html" . }}]({{ .Permalink }}): {{ .Description }}{{ range .Params.keypoints }} {{ . }}{{ end }}
+{{- end }}
+
+## Contact
+
+- Email: {{ $p.email }}
+{{- range $p.links }}
+- {{ .name }}: {{ .url }}
+{{- end }}

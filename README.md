@@ -14,6 +14,8 @@ Set `draft: true` to save a post without publishing it. To edit a post, open it 
 **Photos:** upload to [`static/images/blog`](static/images/blog), then write `![What the photo shows](/images/blog/photo.jpg "Optional caption")`.
 **Cover image:** add `image: "/images/blog/photo.jpg"` and `imageAlt: "What the photo shows"` between the `---` lines.
 **Work period line:** add `period: "About my work on …, July 2025 to May 2026"` to show it under the date.
+**Key points:** add `keypoints:` with two or three short lines to show a summary box. Search engines and AI assistants use it too.
+**Share image:** a card with the post title is made automatically for Facebook and LinkedIn. To use a photo, add `image: "/images/blog/photo.jpg"`.
 **Later changes:** add `updated: 2027-01-31` to show an "Updated" date under the original one.
 **Sources:** write `[^name]` in the text and `[^name]: Author (year). Title.` at the end. They number themselves.
 **Bar chart:** copy a `{{< bars … >}}` block from [`canal-design-tarahara.md`](content/blog/canal-design-tarahara.md) and change the lines.
@@ -29,6 +31,7 @@ Set `draft: true` to save a post without publishing it. To edit a post, open it 
 | News coverage | [`data/news.yaml`](data/news.yaml) |
 | Education, training, leadership | [`data/education.yaml`](data/education.yaml) |
 | Landscape strip | [`data/work.yaml`](data/work.yaml) |
+| Organization logos | Add a PNG to `static/images/logos` and name it under `logos:` in `experience.yaml` or `logo:` in `education.yaml` |
 | CV | Replace `static/Babita_Bohara_CV.pdf` |
 | Photo | Replace `static/images/babita-bohara.jpg` |
 

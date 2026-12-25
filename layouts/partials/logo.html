@@ -1,0 +1,2 @@
+{{- $i := imageConfig (path.Join "static" .src) -}}
+<span class="logo"><img src="{{ .src | relURL }}" alt="{{ .name }} logo" width="{{ $i.Width }}" height="{{ $i.Height }}" loading="lazy"></span>

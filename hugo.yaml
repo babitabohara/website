@@ -5,7 +5,6 @@ timeZone: "Asia/Kathmandu"
 enableRobotsTXT: true
 enableGitInfo: true
 buildFuture: true          # a post dated later today still shows up
-disableKinds: []
 taxonomies:
   tag: tags
 
@@ -15,12 +14,20 @@ pagination:
 # If a post has no date, use the date in its file name, then its first commit.
 frontmatter:
   date: [date, publishDate, ":filename", ":git"]
+  lastmod: [updated, lastmod, date]
 
 outputs:
-  home: [HTML]
+  home: [HTML, LLMS]
   section: [HTML, RSS]
   taxonomy: [HTML]
   term: [HTML]
+
+outputFormats:
+  LLMS:                  # /llms.txt, a plain summary for AI assistants
+    mediaType: "text/plain"
+    baseName: "llms"
+    isPlainText: true
+    notAlternative: true
 
 markup:
   highlight:

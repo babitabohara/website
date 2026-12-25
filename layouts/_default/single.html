@@ -11,6 +11,9 @@
   {{- if ge (len (findRE `<h2` .Content)) 3 }}
   <details class="toc"><summary>In this post</summary>{{ .TableOfContents }}</details>
   {{- end }}
+  {{- with .Params.keypoints }}
+  <section class="key" aria-label="Key points"><h2>Key points</h2><ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></section>
+  {{- end }}
   <div class="prose">{{ .Content }}</div>
   <footer class="post-foot">
     {{- with .GetTerms "tags" }}<ul class="tags" aria-label="Topics">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>{{ end }}

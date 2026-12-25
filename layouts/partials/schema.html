@@ -1,0 +1,24 @@
+{{- /* Structured data that search engines and AI assistants read. */ -}}
+{{- $g := .page -}}{{- $p := hugo.Data.profile -}}{{- $base := site.BaseURL -}}
+{{- $id := printf "%s#person" $base -}}
+{{- $graph := slice -}}
+{{- if $g.IsHome -}}
+  {{- $same := slice }}{{ range $p.links }}{{ $same = $same | append .url }}{{ end -}}
+  {{- $knows := slice }}{{ range $p.skills }}{{ $knows = $knows | append .items }}{{ end -}}
+  {{- $now := index hugo.Data.experience 0 -}}
+  {{- $alum := slice }}{{ range hugo.Data.education.education }}{{ $alum = $alum | append (dict "@type" "EducationalOrganization" "name" .org) }}{{ end -}}
+  {{- $person := dict "@type" "Person" "@id" $id "name" $p.name "url" $base "image" ($p.photo | absURL) "jobTitle" $p.jobTitle "description" .desc "sameAs" $same "knowsAbout" $knows "alumniOf" $alum "email" (printf "mailto:%s" $p.email)
+    "hasOccupation" (dict "@type" "Occupation" "name" $now.role) "worksFor" (dict "@type" "Organization" "name" $now.org)
+    "homeLocation" (dict "@type" "Place" "address" (dict "@type" "PostalAddress" "addressLocality" $p.location.place "addressRegion" $p.location.region "addressCountry" $p.location.country)) -}}
+  {{- $graph = $graph | append $person (dict "@type" "WebSite" "@id" (printf "%s#website" $base) "url" $base "name" $p.name "inLanguage" "en" "publisher" (dict "@id" $id)) (dict "@type" "ProfilePage" "url" $base "name" $p.seoTitle "dateModified" ($g.Lastmod.Format "2006-01-02") "mainEntity" (dict "@id" $id)) -}}
+{{- else if and $g.IsPage (eq $g.Section "blog") -}}
+  {{- $t := partial "title.html" $g -}}
+  {{- $graph = $graph | append (dict "@type" "BlogPosting" "headline" $t "description" .desc "url" $g.Permalink "mainEntityOfPage" $g.Permalink "datePublished" ($g.Date.Format "2006-01-02") "dateModified" ($g.Lastmod.Format "2006-01-02") "inLanguage" "en" "keywords" (delimit ($g.Params.tags | default slice) ", ") "wordCount" $g.WordCount "image" (partial "first-image.html" $g) "author" (dict "@type" "Person" "@id" $id "name" $p.name "url" $base) "publisher" (dict "@id" $id "@type" "Person" "name" $p.name))
+     (dict "@type" "BreadcrumbList" "itemListElement" (slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $base) (dict "@type" "ListItem" "position" 2 "name" "Blog" "item" ("blog/" | absURL)) (dict "@type" "ListItem" "position" 3 "name" $t "item" $g.Permalink))) -}}
+{{- else if and $g.IsSection (eq $g.Section "blog") -}}
+  {{- $posts := slice }}{{ range $g.RegularPages.ByDate.Reverse }}{{ $posts = $posts | append (dict "@type" "BlogPosting" "headline" (partial "title.html" .) "url" .Permalink "datePublished" (.Date.Format "2006-01-02")) }}{{ end -}}
+  {{- $graph = $graph | append (dict "@type" "Blog" "name" (printf "%s, blog" $p.name) "url" $g.Permalink "description" .desc "author" (dict "@type" "Person" "@id" $id "name" $p.name "url" $base) "blogPost" $posts) -}}
+{{- end -}}
+{{- if $graph }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+{{- end }}

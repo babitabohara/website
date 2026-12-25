@@ -1,0 +1,45 @@
+{{- $g := .page -}}{{- $p := hugo.Data.profile -}}
+{{- $head := cond $g.IsHome $p.headline (partial "title.html" $g) -}}
+{{- /* Share card: the page title is drawn on assets/og/base.png when the site is built. */ -}}
+{{- $card := resources.Get "og/base.png" -}}
+{{- if not (findRE `[^\x{0000}-\x{024F}\x{2010}-\x{2026}]` $head) -}}
+{{- $n := strings.RuneCount $head -}}{{- $size := cond (gt $n 95) 44 (cond (gt $n 50) 52 60) -}}
+{{- /* Wrap by hand so the text stays left of the photo. */ -}}
+{{- $max := int (div 1560 $size) -}}{{- $lines := slice -}}{{- $line := "" -}}
+{{- range split $head " " }}{{ $try := trim (printf "%s %s" $line .) " " }}{{ if and $line (gt (strings.RuneCount $try) $max) }}{{ $lines = $lines | append $line }}{{ $line = . }}{{ else }}{{ $line = $try }}{{ end }}{{ end -}}
+{{- $lines = $lines | append $line -}}
+{{- $font := resources.Get "fonts/mukta-600.ttf" -}}{{- $filters := slice -}}
+{{- range $i, $l := first 4 $lines }}{{ $filters = $filters | append (images.Text $l (dict "font" $font "color" "#15282b" "size" $size "x" 70 "y" (add 135 (mul $i (add $size 12))))) }}{{ end -}}
+{{- $card = $card | images.Filter $filters -}}
+{{- end -}}
+{{- $img := $card.Permalink -}}{{- $w := $card.Width -}}{{- $h := $card.Height -}}
+{{- with $g.Params.image }}{{ $img = . | absURL }}{{ $w = 0 }}{{ end -}}
+{{- $post := and $g.IsPage (eq $g.Section "blog") -}}
+<meta property="og:site_name" content="{{ $p.name }}">
+<meta property="og:locale" content="en_US">
+<meta property="og:type" content="{{ cond $post "article" (cond $g.IsHome "profile" "website") }}">
+<meta property="og:title" content="{{ .title }}">
+<meta property="og:description" content="{{ .desc }}">
+<meta property="og:url" content="{{ $g.Permalink }}">
+<meta property="og:image" content="{{ $img }}">
+{{- if $w }}
+<meta property="og:image:width" content="{{ $w }}">
+<meta property="og:image:height" content="{{ $h }}">
+{{- end }}
+<meta property="og:image:alt" content="{{ $g.Params.imageAlt | default (printf "%s, by %s" $head $p.name) }}">
+{{- if $g.IsHome }}
+<meta property="profile:first_name" content="{{ index (split $p.name " ") 0 }}">
+<meta property="profile:last_name" content="{{ index (split $p.name " ") 1 }}">
+{{- end }}
+{{- if $post }}
+<meta property="article:published_time" content="{{ $g.Date.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:modified_time" content="{{ $g.Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:author" content="{{ site.BaseURL }}">
+{{- range $g.Params.tags }}
+<meta property="article:tag" content="{{ . }}">
+{{- end }}
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ .title }}">
+<meta name="twitter:description" content="{{ .desc }}">
+<meta name="twitter:image" content="{{ $img }}">

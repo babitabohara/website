@@ -1,2 +1,4 @@
-{{- if .IsBlock }}<figure><img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">{{ with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>
-{{- else }}<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">{{ end -}}
+{{- $u := .Destination -}}{{- $size := "" -}}
+{{- if and (hasPrefix $u "/") (fileExists (path.Join "static" $u)) (not (strings.HasSuffix (lower $u) ".svg")) }}{{ with imageConfig (path.Join "static" $u) }}{{ $size = printf ` width="%d" height="%d"` .Width .Height | safeHTMLAttr }}{{ end }}{{ end -}}
+{{- if .IsBlock }}<figure><img src="{{ $u | safeURL }}" alt="{{ .PlainText }}"{{ $size }} loading="lazy">{{ with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>
+{{- else }}<img src="{{ $u | safeURL }}" alt="{{ .PlainText }}"{{ $size }} loading="lazy">{{ end -}}

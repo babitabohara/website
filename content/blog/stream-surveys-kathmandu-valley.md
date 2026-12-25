@@ -4,6 +4,10 @@ date: 2025-02-28
 period: "About my internship at S4W-Nepal, January to February 2025"
 description: "What research says about land use and water quality in the valley, and what I learned collecting that kind of data."
 tags: ["Water", "GIS", "Citizen science"]
+keypoints:
+  - "In a study of nine Kathmandu Valley watersheds, every downstream site was in the most impaired class."
+  - "Built land had the strongest link with poor water quality."
+  - "Low-cost bottle rain gauges read within 2.9% of the national standard gauge, and photos helped catch reading errors."
 ---
 
 In January and February 2025 I was a Research Intern at Smartphones For Water Nepal (S4W-Nepal) in Lalitpur. I collected water data and surveyed streams and the land beside them. This post looks at why those two things are recorded together, and how good the data can be when many people help to collect it.
