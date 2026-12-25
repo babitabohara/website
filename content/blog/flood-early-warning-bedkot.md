@@ -6,7 +6,7 @@ description: "What the evidence says about flood warnings in Nepal, and how the 
 tags: ["Early warning", "Disaster risk reduction", "Citizen science"]
 ---
 
-From July 2025 to May 2026 I was a Field Officer with the Institute of Himalayan Risk Reduction (IHRR), working on flood early warning in Bedkot Municipality, Kanchanpur. The project was called SMART: Spatial Monitoring and Anticipatory Response Technologies. This post sets our work beside what research says about flood warnings in Nepal.
+From July 2025 to May 2026 I was a Field Officer with the Institute of Himalayan Risk Reduction (IHRR), working on flood early warning in Bedkot Municipality, Kanchanpur. The project was called SMART: Spatial Monitoring and Anticipatory Response Technologies. NetHope was the donor. This post sets our work beside what research says about flood warnings in Nepal.
 
 ## The problem with small rivers
 
