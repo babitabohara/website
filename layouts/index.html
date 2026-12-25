@@ -47,6 +47,7 @@
       {{- with after 3 .points }}
       <details><summary>{{ len . }} more responsibilities</summary><ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></details>
       {{- end }}
+      {{ with .post }}<p class="more"><a href="{{ . }}">Read about this work</a></p>{{ end }}
     </div>
   </article>
   {{- end }}

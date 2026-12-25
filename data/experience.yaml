@@ -1,5 +1,6 @@
 # Newest first. The first three points are always visible; the rest open on click.
 - id: udaan
+  post: "/blog/municipal-innovation-laljhadi/"
   role: "Municipal Innovation Fellow"
   project: "UDAAN Project"
   org: "Heifer Project Nepal / Youth Innovation Lab (Yi-Lab)"
@@ -16,6 +17,7 @@
     - "Facilitate collaboration between local government, educational institutions and youth networks to strengthen digital inclusion and innovation."
 
 - id: ihrr
+  post: "/blog/flood-early-warning-bedkot/"
   role: "Field Officer"
   project: "SMART Project"
   org: "Institute of Himalayan Risk Reduction (IHRR)"
@@ -34,6 +36,7 @@
     - "Contributed to hydrological analysis and climate monitoring with the Department of Hydrology and Meteorology (DHM) and community-based rain gauge observers."
 
 - id: s4w-nepal
+  post: "/blog/stream-surveys-kathmandu-valley/"
   role: "Research Intern"
   org: "Smartphones For Water Nepal (S4W-Nepal)"
   url: "https://s4w-nepal.smartphones4water.org/"
