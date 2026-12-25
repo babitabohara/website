@@ -14,6 +14,7 @@
   text: "Studied crop water requirements from meteorological data and designed a canal system, supported by land surveying, to distribute irrigation water efficiently across a 1,600-hectare command area."
   facts:
     - ["Location", "Tarahara, Sunsari"]
+    - ["Completed", "December 2024"]
     - ["Command area", "1,600 hectares"]
     - ["Tools", "CROPWAT, CLIMWAT, land surveying"]
 - id: cardamom

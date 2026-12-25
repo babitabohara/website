@@ -5,7 +5,7 @@
     <h1>{{ partial "title.html" . }}</h1>
     {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
     {{- if eq .Section "blog" }}
-    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>, {{ .ReadingTime }} min read{{ with .Params.period }}<br>{{ . }}{{ end }}{{ if .Draft }} <span class="draft">Draft</span>{{ end }}</p>{{ end }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>, {{ .ReadingTime }} min read{{ with .Params.updated }}<br>Updated {{ time.Format "2 January 2006" . }}{{ end }}{{ with .Params.period }}<br>{{ . }}{{ end }}{{ if .Draft }} <span class="draft">Draft</span>{{ end }}</p>{{ end }}
   </header>
   {{- with .Params.image }}<img class="cover" src="{{ . | relURL }}" alt="{{ $.Params.imageAlt }}">{{ end }}
   {{- if ge (len (findRE `<h2` .Content)) 3 }}

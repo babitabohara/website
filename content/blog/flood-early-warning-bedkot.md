@@ -1,6 +1,7 @@
 ---
 title: "Buying time: flood early warning in Bedkot"
 date: 2026-05-31
+updated: 2026-12-25
 period: "About my work on the SMART Project, July 2025 to May 2026"
 description: "What the evidence says about flood warnings in Nepal, and how the SMART Project put it into practice in the Chaudhar basin."
 tags: ["Early warning", "Disaster risk reduction", "Citizen science"]
@@ -41,9 +42,9 @@ The layout matters. Water falling on the hills in the north runs down to the far
 
 The volunteers measured through the monsoon. In November we [reviewed the data together](https://sudurpashimkhabar.com/2025/11/23/103345/), and I presented the project's progress.
 
-This chart shows one month of rain across the municipality. The height of the surface is the rainfall.
+This chart shows the rain that fell across the municipality in August 2025. The height of the surface is the rainfall.
 
-![Three-dimensional surface of monthly rainfall over Bedkot, with two sharp peaks of 419 and 421 millimetres in the west and much lower values nearby](/images/blog/bedkot-monthly-rainfall.jpg "Monthly rainfall across Bedkot, estimated between gauges by inverse distance weighting (IDW). Chart: SMART Project.")
+![Three-dimensional surface of monthly rainfall over Bedkot, with two sharp peaks of 419 and 421 millimetres in the west and much lower values nearby](/images/blog/bedkot-monthly-rainfall.jpg "Rainfall across Bedkot in August 2025, estimated between gauges by inverse distance weighting (IDW). Chart: SMART Project.")
 
 The two wettest points received 419 mm and 421 mm. Other places in the same municipality, in the same month, received less than 250 mm. One station could not have shown that. In a drier spot, it would have badly underestimated the rain falling a few kilometres away.
 

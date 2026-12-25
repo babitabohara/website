@@ -1,7 +1,8 @@
 ---
 title: "How much water does a canal need to carry? Lessons from Tarahara and the Terai"
-date: 2025-12-29
-period: "About a project from my agricultural engineering degree, 2021 to 2025"
+date: 2024-12-31
+updated: 2026-12-25
+period: "About a project from my agricultural engineering degree, December 2024"
 description: "Crop water needs, canal design for 1,600 hectares, and what happened to Nepal's largest irrigation scheme."
 tags: ["Agriculture", "Water"]
 ---
