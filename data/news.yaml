@@ -1,0 +1,28 @@
+# The "In the news" timeline. Newest first.
+# featured: true  = the article names Babita. Leave it out for coverage of her project.
+paper: "Sudurpaschim Khabar"
+items:
+  - date: 2026-05-01
+    title: "Risk mapping and capacity analysis completed in three Bedkot wards"
+    headline: "वेदकोटका तीन वडामा जोखिम नक्सांकन तथा क्षमता विश्लेषण सम्पन्न"
+    url: "https://sudurpashimkhabar.com/2026/05/01/106328/"
+  - date: 2026-03-19
+    title: "Workshop in Bedkot validates forecast-based early action procedures"
+    headline: "कञ्चनपुरको वेदकोटमा पूर्वानुमानमा आधारित ‘पूर्वकार्य कार्यविधि’ प्रमाणीकरण कार्यशाला सम्पन्न"
+    url: "https://sudurpashimkhabar.com/2026/03/19/104820/"
+  - date: 2025-12-12
+    title: "Sensor-equipped river gauge planned for the Radha River"
+    headline: "प्रविधि जोडिँदै चौधर जलाधार: राधा नदीमा सेन्सरयुक्त अत्याधुनिक ‘रिभर गेज’ राखिने"
+    url: "https://sudurpashimkhabar.com/2025/12/12/103478/"
+  - date: 2025-11-23
+    featured: true
+    title: "Citizen scientist conference held in Bedkot"
+    headline: "कञ्चनपुरको वेदकोटमा नागरिक वैज्ञानिक सम्मेलन सम्पन्न: वर्षा मापनमा नागरिकको सक्रिय भूमिकाको प्रशंसा"
+    text: "I presented the SMART Project’s aims and progress, and thanked the citizen scientists who had measured rainfall through the monsoon."
+    url: "https://sudurpashimkhabar.com/2025/11/23/103345/"
+  - date: 2025-08-10
+    featured: true
+    title: "Citizen scientists trained to monitor rainfall in Bedkot"
+    headline: "वेदकोटमा वर्षा निगरानीका लागि नागरिक वैज्ञानिक अभिमुखीकरण कार्यक्रम सम्पन्न"
+    text: "I explained the SMART Project’s aims and plans at an orientation for 23 citizen scientists, and how it could help Bedkot respond to floods and drought over the long term."
+    url: "https://sudurpashimkhabar.com/2025/08/10/100512/"

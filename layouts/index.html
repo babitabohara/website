@@ -62,8 +62,28 @@
   {{- end }}
 </section>
 
+{{- with hugo.Data.news }}
+<section id="news" class="band"><div class="wrap block">
+  <h2>In the news</h2>
+  <p class="lead">Coverage of my work in {{ .paper }}, a news outlet in Sudurpashchim Province. Articles are in Nepali.</p>
+  <ol class="timeline">
+    {{- range .items }}
+    <li{{ if .featured }} class="featured"{{ end }}>
+      <time datetime="{{ time.Format "2006-01-02" .date }}">{{ time.Format "2 January 2006" .date }}</time>
+      <div>
+        <h3><a href="{{ .url }}" rel="noopener">{{ .title }}</a></h3>
+        <p class="nepali" lang="ne">{{ .headline }}</p>
+        {{ with .text }}<p>{{ . }}</p>{{ end }}
+        <p class="kind">{{ if .featured }}Features me as Field Officer{{ else }}SMART Project coverage{{ end }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</div></section>
+{{- end }}
+
 {{- $e := hugo.Data.education }}
-<section id="education" class="band"><div class="wrap block">
+<section id="education" class="wrap block">
   <h2>Education and leadership</h2>
   {{- range slice (slice "Education" $e.education) (slice "Training" $e.training) (slice "Leadership" $e.leadership) }}
   <div class="split group">
@@ -75,12 +95,12 @@
     </ul>
   </div>
   {{- end }}
-</div></section>
+</section>
 
 {{- with where site.RegularPages "Section" "blog" }}
-<section id="blog" class="wrap block">
+<section id="blog" class="band"><div class="wrap block">
   <div class="heading-row"><h2>From the blog</h2><a href="{{ "blog/" | relURL }}">All posts</a></div>
   <ul class="posts">{{ range first 3 .ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}</ul>
-</section>
+</div></section>
 {{- end }}
 {{ end }}

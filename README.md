@@ -22,6 +22,7 @@ Set `draft: true` to save a post without publishing it. To edit a post, open it 
 | Intro, About, skills, email, links | [`data/profile.yaml`](data/profile.yaml) |
 | Jobs | [`data/experience.yaml`](data/experience.yaml) |
 | Projects | [`data/projects.yaml`](data/projects.yaml) |
+| News coverage | [`data/news.yaml`](data/news.yaml) |
 | Education, training, leadership | [`data/education.yaml`](data/education.yaml) |
 | Landscape strip | [`data/work.yaml`](data/work.yaml) |
 | CV | Replace `static/Babita_Bohara_CV.pdf` |
