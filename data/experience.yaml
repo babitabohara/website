@@ -1,0 +1,47 @@
+# Newest first. The first three points are always visible; the rest open on click.
+- id: udaan
+  role: "Municipal Innovation Fellow"
+  project: "UDAAN Project"
+  org: "Heifer Project Nepal / Youth Innovation Lab (Yi-Lab)"
+  place: "Laljhadi Rural Municipality, Kanchanpur"
+  dates: "August 2026 – Present"
+  funder: "European Union-funded project"
+  points:
+    - "Support municipal digital transformation in coordination with local government representatives, educational institutions, youth groups and other stakeholders."
+    - "Facilitate digital literacy, AI awareness, cybersecurity, data privacy and technology-based learning in schools and communities."
+    - "Support the development of municipal innovation hubs that promote digital skills, youth entrepreneurship and technology-driven solutions."
+    - "Coordinate stakeholder consultations, policy dialogues and youth engagement activities to identify digital development priorities and opportunities."
+    - "Support the assessment of municipal digital infrastructure, institutional capacity and digital service delivery systems."
+    - "Contribute to municipal digital innovation plans, activity reports and documentation."
+    - "Facilitate collaboration between local government, educational institutions and youth networks to strengthen digital inclusion and innovation."
+
+- id: ihrr
+  role: "Field Officer"
+  project: "SMART Project"
+  org: "Institute of Himalayan Risk Reduction (IHRR)"
+  url: "https://ihrr.org.np/"
+  place: "Bedkot, Kanchanpur"
+  dates: "July 2025 – May 2026"
+  funder: "Funded by DanChurchAid (DCA Nepal)"
+  points:
+    - "Supported the SMART (Spatial Monitoring and Anticipatory Response Technologies) project in coordination with local and international stakeholders."
+    - "Managed and analyzed early warning system, climate risk and disaster data to support evidence-based decision-making."
+    - "Supported community-based flood monitoring and the dissemination of early warnings and disaster risk information."
+    - "Coordinated with Community Disaster Management Committees (CDMCs), government agencies, citizen scientists and other stakeholders."
+    - "Organized and facilitated training on disaster preparedness, climate resilience and anticipatory action."
+    - "Provided technical support for climate and hydrological data interpretation and anticipatory action planning."
+    - "Assisted Local Emergency Operations Centers (LEOCs) in disaster preparedness, monitoring and response."
+    - "Contributed to hydrological analysis and climate monitoring with the Department of Hydrology and Meteorology (DHM) and community-based rain gauge observers."
+
+- id: s4w-nepal
+  role: "Research Intern"
+  org: "Smartphones For Water Nepal (S4W-Nepal)"
+  url: "https://s4w-nepal.smartphones4water.org/"
+  place: "Lalitpur"
+  dates: "January 2025 – February 2025"
+  points:
+    - "Conducted field-based water data collection and environmental surveys on streams and surrounding land use in the Kathmandu Valley."
+    - "Created GIS maps in QGIS to analyze watershed conditions, land-use patterns and water resource distribution."
+    - "Designed and deployed KoboToolbox survey forms to collect hydrological and community-level environmental data."
+    - "Processed and analyzed environmental datasets in Python for data cleaning, visualization and reporting."
+    - "Helped train citizen science volunteers in mobile-based environmental data collection."

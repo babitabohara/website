@@ -1,0 +1,21 @@
+education:
+  - title: "Bachelor’s in Agricultural Engineering"
+    org: "Tribhuvan University, Institute of Engineering, Purwanchal Campus, Dharan"
+    dates: "2021 – 2025"
+  - title: "High school"
+    org: "Radiant Secondary School"
+
+training:
+  - title: "AI-Native Design Thinking, AI Hackathon Facilitation and Innovation Hub Development"
+    org: "Five-day residential training"
+    text: "Practical training in human-centred innovation, planning and facilitating AI hackathons, innovation hub development and institutional collaboration."
+
+leadership:
+  - title: "3D Modelling Event Coordinator, Delta 2.0"
+    org: "Institute of Engineering, Dharan"
+    dates: "August 2022 – September 2023"
+    text: "Guided participants in AutoCAD, SketchUp and SolidWorks through hands-on sessions, and worked with instructors and technical teams on event setup and delivery."
+  - title: "Executive Member, Nepal Agricultural Engineering Student Society (NAESS)"
+    org: "Institute of Engineering, Dharan"
+    dates: "June 2021 – June 2022"
+    text: "Organized workshops, seminars, student competitions and awareness programs, including sessions on irrigation, farm mechanization, sustainable agriculture and emerging agricultural technologies."

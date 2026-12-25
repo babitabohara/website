@@ -1,0 +1,22 @@
+# To link a project to a blog post or report, add:  link: "/blog/my-post/"
+- id: crop-mapping
+  title: "Crop type classification and mapping with satellite imagery and machine learning"
+  text: "Mapped crop types from Sentinel-1 radar and Sentinel-2 optical imagery, extracting spectral and radar features in Google Earth Engine. Compared the accuracy of seven classifiers to evaluate how well satellite-based approaches monitor agricultural land."
+  facts:
+    - ["Data", "Sentinel-1, Sentinel-2"]
+    - ["Models compared", "Random Forest, SVM, CART, Gradient Boosting, KELM, ANN, MLC"]
+    - ["Tools", "Google Earth Engine"]
+- id: canal-design
+  title: "Crop water requirement estimation and canal bed design"
+  text: "Studied crop water requirements from meteorological data and designed a canal system, supported by land surveying, to distribute irrigation water efficiently across a 1,600-hectare command area."
+  facts:
+    - ["Location", "Tarahara, Sunsari"]
+    - ["Command area", "1,600 hectares"]
+    - ["Tools", "CROPWAT, CLIMWAT, land surveying"]
+- id: cardamom
+  title: "Cardamom tail-cutting innovation challenge"
+  text: "Designed and tested alternative cutting mechanisms, then built a working prototype that improved operational efficiency. Talked with local farmers to understand their challenges and keep the design practical."
+  facts:
+    - ["With", "Swisscontact"]
+    - ["Outcome", "Working prototype"]
+    - ["Methods", "Mechanical design, fabrication, SketchUp"]

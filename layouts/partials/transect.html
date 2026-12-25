@@ -1,0 +1,34 @@
+{{- /* A slope from hills to fields. Each zone (.z1 to .z5) lines up with one entry in data/work.yaml. */ -}}
+<svg class="transect" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <path class="far" d="M0 92 46 58 84 80 142 26 190 70 228 50 290 108 350 96 420 134 500 170V250H0z"/>
+  <path class="ground" d="M0 122C40 112 66 96 104 98S170 128 206 142C232 152 250 156 266 162L292 206H424L448 168H792L816 200H876L900 168H1200V250H0z"/>
+  <g class="z1">
+    <path class="water-line" d="M112 98C120 116 142 118 152 132S196 150 214 158 254 170 282 190"/>
+    <path class="tree" d="M40 114v-16M58 106V88M182 134v-18M22 119v-12"/>
+    <path class="leaf" d="M40 78l10 23H30zM58 68l10 23H48zM182 96l10 23h-20zM22 92l8 18H14z"/>
+  </g>
+  <g class="z2">
+    <path class="water" d="M285 194 292 206H424L432 194z"/>
+    <path class="ink" d="M350 206V120M350 132h12M350 144h8M350 156h12M350 168h8M350 180h12"/>
+    <path class="ink" d="M452 168V104"/><path class="alert" d="M444 104h16v-9a8 8 0 0 0-16 0z"/>
+    <path class="alert-line" d="M434 92a20 20 0 0 1 6-12M470 92a20 20 0 0 0-6-12"/>
+  </g>
+  <g class="z3">
+    <path class="wall" d="M506 168v-30h38v30zM646 168v-26h40v26zM564 168v-48h62v48z"/>
+    <path class="roof" d="M500 138l25-17 25 17zM640 142l26-16 26 16zM558 120h74v-7h-74z"/>
+    <path class="ink" d="M595 113V84"/><path class="flag" d="M595 84l20 7-20 7z"/>
+    <path class="window" d="M574 130h9v10h-9zM591 130h9v10h-9zM608 130h9v10h-9zM589 150h13v18h-13zM519 150h11v18h-11zM660 152h11v16h-11z"/>
+  </g>
+  <g class="z4">
+    <path class="water" d="M803 183 816 200H876L889 183z"/>
+    <path class="ink" d="M784 168 816 210H876L908 168"/>
+    <path class="ink" d="M846 183v-52M830 131h32M838 131v-10h16v10"/>
+  </g>
+  <g class="z5">
+    <path class="swath" d="M1082 44 960 166M1082 44l106 122"/>
+    <path class="ink" d="M1062 34h-26v14h26zM1102 34h26v14h-26zM1062 41h40"/><path class="flag" d="M1072 30h20v22h-20z"/>
+    {{- range seq 0 17 }}{{ $x := add 930 (mul . 15) }}
+    <path class="crop{{ if and (ge . 6) (lt . 12) }} alt{{ end }}" d="M{{ $x }} 168v-18M{{ $x }} 160q-6-1-6-8M{{ $x }} 160q6-1 6-8"/>
+    {{- end }}
+  </g>
+</svg>

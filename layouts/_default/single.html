@@ -1,0 +1,25 @@
+{{ define "main" }}
+<article class="wrap page post">
+  <header class="page-head">
+    {{ if eq .Section "blog" }}<p><a href="{{ "blog/" | relURL }}">All posts</a></p>{{ end }}
+    <h1>{{ partial "title.html" . }}</h1>
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    {{- if eq .Section "blog" }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>, {{ .ReadingTime }} min read{{ if .Draft }} <span class="draft">Draft</span>{{ end }}</p>{{ end }}
+  </header>
+  {{- with .Params.image }}<img class="cover" src="{{ . | relURL }}" alt="{{ $.Params.imageAlt }}">{{ end }}
+  {{- if ge (len (findRE `<h2` .Content)) 3 }}
+  <details class="toc"><summary>In this post</summary>{{ .TableOfContents }}</details>
+  {{- end }}
+  <div class="prose">{{ .Content }}</div>
+  <footer class="post-foot">
+    {{- with .GetTerms "tags" }}<ul class="tags" aria-label="Topics">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>{{ end }}
+    {{- if or .PrevInSection .NextInSection }}
+    <nav class="pager" aria-label="More posts">
+      {{- with .PrevInSection }}<a href="{{ .RelPermalink }}"><small>Previous post</small>{{ .Title }}</a>{{ end }}
+      {{- with .NextInSection }}<a class="next" href="{{ .RelPermalink }}"><small>Next post</small>{{ .Title }}</a>{{ end }}
+    </nav>
+    {{- end }}
+  </footer>
+</article>
+{{ end }}

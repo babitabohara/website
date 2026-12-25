@@ -1,0 +1,4 @@
+{{ define "main" }}
+<div class="wrap page"><header class="page-head"><p><a href="{{ "blog/" | relURL }}">All posts</a></p><h1>Topics</h1>
+<ul class="tags">{{ range .Pages.ByTitle }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul></header></div>
+{{ end }}

@@ -1,0 +1,1 @@
+{{- $t := .Title }}{{ if and (not $t) .File }}{{ $t = humanize (strings.TrimLeft "0123456789-" .File.ContentBaseName) }}{{ end }}{{ return ($t | default "Page not found") }}

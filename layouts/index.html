@@ -1,0 +1,86 @@
+{{ define "main" }}
+{{- $p := hugo.Data.profile }}
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="greeting">{{ $p.greeting }}</p>
+    <h1>{{ $p.headline }}</h1>
+    <p class="lead">{{ $p.intro }}</p>
+    <div class="actions">
+      <a class="button" href="mailto:{{ $p.email }}">Email me</a>
+      {{ with $p.cv }}<a class="button quiet" href="{{ . | relURL }}" download>Download CV</a>{{ end }}
+      {{ range first 2 $p.links }}<a class="text-link" href="{{ .url }}" rel="me noopener">{{ .name }}</a>{{ end }}
+    </div>
+  </div>
+  <img class="portrait" src="{{ $p.photo | relURL }}" alt="Portrait of {{ $p.name }}" width="342" height="380">
+</section>
+
+<section class="landscape" aria-labelledby="work-h">
+  <h2 id="work-h" class="sr">Where I have worked</h2>
+  {{ partial "transect.html" . }}
+  <div class="soil"><ul class="wrap zones">
+    {{- range $i, $w := hugo.Data.work }}
+    <li class="zone zone-{{ add $i 1 }}"><a href="{{ $w.link }}"><strong>{{ $w.place }}</strong><span>{{ $w.text }}</span></a></li>
+    {{- end }}
+  </ul></div>
+</section>
+
+<section id="about" class="wrap block split">
+  <h2>About</h2>
+  <div>
+    <div class="prose">{{ range $p.about }}<p>{{ . | markdownify }}</p>{{ end }}</div>
+    <dl class="skills">
+      {{- range $p.skills }}<div><dt>{{ .group }}</dt><dd>{{ delimit .items ", " }}</dd></div>{{ end }}
+    </dl>
+  </div>
+</section>
+
+<section id="experience" class="band"><div class="wrap block">
+  <h2>Experience</h2>
+  {{- range hugo.Data.experience }}
+  <article class="job split" id="{{ .id }}">
+    <div class="when"><p class="dates">{{ .dates }}</p><p>{{ .place }}</p></div>
+    <div>
+      <h3>{{ .role }}{{ with .project }}, {{ . }}{{ end }}</h3>
+      <p class="org">{{ if .url }}<a href="{{ .url }}" rel="noopener">{{ .org }}</a>{{ else }}{{ .org }}{{ end }}</p>
+      {{ with .funder }}<p class="funder">{{ . }}</p>{{ end }}
+      <ul>{{ range first 3 .points }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+      {{- with after 3 .points }}
+      <details><summary>{{ len . }} more responsibilities</summary><ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul></details>
+      {{- end }}
+    </div>
+  </article>
+  {{- end }}
+</div></section>
+
+<section id="projects" class="wrap block">
+  <h2>Projects and research</h2>
+  {{- range hugo.Data.projects }}
+  <article class="project" id="{{ .id }}">
+    <div><h3>{{ .title }}</h3><p>{{ .text | markdownify }}</p>{{ with .link }}<p><a href="{{ . }}">Read more about this project</a></p>{{ end }}</div>
+    <dl>{{ range .facts }}<div><dt>{{ index . 0 }}</dt><dd>{{ index . 1 }}</dd></div>{{ end }}</dl>
+  </article>
+  {{- end }}
+</section>
+
+{{- $e := hugo.Data.education }}
+<section id="education" class="band"><div class="wrap block">
+  <h2>Education and leadership</h2>
+  {{- range slice (slice "Education" $e.education) (slice "Training" $e.training) (slice "Leadership" $e.leadership) }}
+  <div class="split group">
+    <h3>{{ index . 0 }}</h3>
+    <ul class="entries">
+      {{- range index . 1 }}
+      <li><h4>{{ .title }}</h4><p class="org">{{ .org }}{{ with .dates }}<span class="dates">{{ . }}</span>{{ end }}</p>{{ with .text }}<p>{{ . }}</p>{{ end }}</li>
+      {{- end }}
+    </ul>
+  </div>
+  {{- end }}
+</div></section>
+
+{{- with where site.RegularPages "Section" "blog" }}
+<section id="blog" class="wrap block">
+  <div class="heading-row"><h2>From the blog</h2><a href="{{ "blog/" | relURL }}">All posts</a></div>
+  <ul class="posts">{{ range first 3 .ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}</ul>
+</section>
+{{- end }}
+{{ end }}

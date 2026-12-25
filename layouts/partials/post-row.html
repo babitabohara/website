@@ -1,0 +1,7 @@
+<li class="post-row">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+  <div>
+    <h3><a href="{{ .RelPermalink }}">{{ partial "title.html" . }}</a>{{ if .Draft }} <span class="draft">Draft</span>{{ end }}</h3>
+    <p>{{ .Description | default (.Summary | plainify | truncate 180) }}</p>
+  </div>
+</li>

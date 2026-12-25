@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="wrap page">
+  <header class="page-head">
+    {{- if eq .Kind "term" }}<p><a href="{{ "blog/" | relURL }}">All posts</a></p><h1>Posts about {{ .Title }}</h1>
+    {{- else }}<h1>{{ .Title }}</h1>{{ end }}
+    {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+    {{- if and .IsSection site.Taxonomies.tags }}
+    <ul class="tags" aria-label="Topics">{{ range site.Taxonomies.tags.ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a></li>{{ end }}</ul>
+    {{- end }}
+  </header>
+  {{- $pages := cond .IsSection .RegularPages .Pages }}
+  {{- $pg := .Paginate $pages.ByDate.Reverse }}
+  {{- if $pg.Pages }}
+  <ul class="posts">{{ range $pg.Pages }}{{ partial "post-row.html" . }}{{ end }}</ul>
+  {{- if gt $pg.TotalPages 1 }}
+  <nav class="pager" aria-label="Pages">{{ if $pg.HasPrev }}<a href="{{ $pg.Prev.URL }}">Newer posts</a>{{ end }}<span>Page {{ $pg.PageNumber }} of {{ $pg.TotalPages }}</span>{{ if $pg.HasNext }}<a href="{{ $pg.Next.URL }}">Older posts</a>{{ end }}</nav>
+  {{- end }}
+  {{- else }}
+  <p class="empty">No posts yet. Follow the <a href="{{ "blog/index.xml" | relURL }}">RSS feed</a> to get the first one.</p>
+  {{- end }}
+</div>
+{{ end }}

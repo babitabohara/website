@@ -1,0 +1,32 @@
+# Everything in the top part of the home page, the About section and the footer.
+name: "Babita Bohara"
+greeting: "Hi, I’m Babita Bohara"
+headline: "Agricultural engineer working on climate and disaster resilience"
+intro: "I work with communities and local governments in Nepal on early warning systems, disaster preparedness and digital innovation, using GIS, remote sensing and field data."
+photo: "/images/babita-bohara.jpg"
+email: "babitabohara0x001@gmail.com"
+cv: "/Babita_Bohara_CV.pdf"        # delete this line to hide the CV button
+
+links:
+  - name: LinkedIn
+    url: "https://www.linkedin.com/in/babita-bohara-b071672a1/"
+  - name: GitHub
+    url: "https://github.com/babitabohara/"
+  - name: Facebook
+    url: "https://www.facebook.com/babita.bohara.7796"
+
+about:
+  - "I graduated in Agricultural Engineering from Tribhuvan University’s Purwanchal Campus in Dharan. My work so far covers disaster risk reduction, early warning systems, GIS-based environmental research and municipal digital innovation."
+  - "I am currently a Municipal Innovation Fellow on the European Union-funded UDAAN Project in Laljhadi Rural Municipality, Kanchanpur. Before that I was a Field Officer on the SMART Project in Bedkot, funded by DanChurchAid, where I worked with disaster management committees, government agencies and citizen scientists on flood monitoring and early warning."
+
+skills:
+  - group: "GIS and remote sensing"
+    items: ["ArcGIS", "QGIS", "Google Earth Engine"]
+  - group: "Programming and data analysis"
+    items: ["Python", "KoboToolbox"]
+  - group: "Engineering software"
+    items: ["AutoCAD 2D", "SketchUp", "CROPWAT 8.0", "SW WSP V3"]
+  - group: "Areas of work"
+    items: ["Disaster risk reduction", "Early warning systems", "Climate resilience", "Digital innovation", "Community-based preparedness"]
+
+contact: "Have a question, a project or an opportunity in climate resilience, disaster risk reduction or GIS? Write to me and I’ll do my best to reply."

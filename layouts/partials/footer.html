@@ -1,0 +1,13 @@
+{{- $p := hugo.Data.profile -}}
+<footer id="contact" class="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <p class="lead">{{ $p.contact }}</p>
+    <p><a class="mail" href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
+    <ul class="links">
+      {{- range $p.links }}<li><a href="{{ .url }}" rel="me noopener">{{ .name }}</a></li>{{ end }}
+      <li><a href="{{ "blog/index.xml" | relURL }}">RSS feed</a></li>
+    </ul>
+    <p class="fine">© {{ now.Year }} {{ $p.name }}</p>
+  </div>
+</footer>

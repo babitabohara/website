@@ -1,0 +1,2 @@
+{{- if .IsBlock }}<figure><img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">{{ with .Title }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>
+{{- else }}<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}" loading="lazy">{{ end -}}
