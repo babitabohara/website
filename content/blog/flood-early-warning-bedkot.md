@@ -12,6 +12,8 @@ From July 2025 to May 2026 I was a Field Officer with the Institute of Himalayan
 
 The Chaudhar basin is fed by monsoon rain and floods quickly. DanChurchAid (DCA), which ran the project with IHRR and the Nepal National Social Welfare Association (NNSWA), points out that flash floods in small basins like this are often overlooked and lack government monitoring stations.[^dca] In Bedkot most families depend on farming, and farming is hit hardest.
 
+The year before the project began showed what that means. In July 2024 the Chaudhar and its neighbours flooded parts of Bedkot. In ward 10 alone, the ward chair reported 15 houses destroyed, about 200 houses under water and roughly 25 bigha of land cut away or buried, which is about 17 hectares. Two villages lost power when 13 electricity poles were damaged.[^flood2024]
+
 With no gauge upstream, the first sign of a flood may be the flood itself.
 
 ## What a few extra hours are worth
@@ -31,15 +33,29 @@ Those results are from a large river with a long-running system. A small, fast b
 
 In August 2025 the project [trained 23 citizen scientists](https://sudurpashimkhabar.com/2025/08/10/100512/) in Bedkot to use a rain gauge, take a reading and report it. IHRR's tools for this kind of work include gauges made from recycled bottles, painted bamboo staffs for reading river level, and a phone app.[^dca]
 
-![A rain gauge made from a clear plastic bottle and a ruler, a row of gauges on a rooftop, and a phone screen for entering the reading](/images/blog/soda-bottle-rain-gauge.jpg "The type of low-cost gauge developed by S4W-Nepal, shown in Kathmandu. Figure 2 from Davids et al. (2019), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).")
+![Three-dimensional map of Bedkot showing rain gauges across the plain and river gauges where streams leave the hills, with photos of volunteers taking readings](/images/blog/bedkot-citizen-scientist-network.jpg "The citizen scientist network in Bedkot. Map by the SMART Project partners: IHRR, DCA, NNSWA, Bedkot Municipality and NetHope.")
 
-A simple gauge can be accurate. In a year-long test, this design read only 2.9% lower than the national standard gauge.[^soda]
+The map shows about 20 rain gauges spread across the plain. The river gauges sit higher up, where the streams leave the hills, because that is where rising water can be seen first.
+
+A gauge made from a recycled bottle can be accurate. In a year-long test in Kathmandu, S4W-Nepal’s design read only 2.9% lower than the national standard gauge.[^soda]
+
+## Rain does not fall evenly
+
+Why use so many gauges in one municipality? This is one month of rainfall across Bedkot, drawn from the gauge readings.
+
+![Three-dimensional surface of monthly rainfall over Bedkot, with two sharp peaks labelled 419 and 421 millimetres and much lower areas nearby](/images/blog/bedkot-monthly-rainfall.jpg "One month of rainfall over Bedkot. Values between gauges are estimated with inverse distance weighting (IDW).")
+
+Two places received about 420 mm. Others, only a few kilometres away, received far less. A single weather station would have reported one number for all of them, and it could have missed the wettest spots completely.
+
+The map needs careful reading too. Between gauges the surface is a calculation, not a measurement. It looks smooth over the northern hills partly because there are few gauges there, so that is where more readings would help most.
+
+## Learning from the season
 
 The volunteers measured through the monsoon. In November we [reviewed the data together](https://sudurpashimkhabar.com/2025/11/23/103345/), and I presented the project's progress.
 
 ## Measuring the river
 
-In January 2026 a [radar level sensor was installed](https://www.ratopati.com/story/535664/radar-level-sensor-installed-to-measure-water-level-in-radhanadi) on the Radha River, a main tributary of the Chaudhar. It sends the water level in real time, so people downstream can be warned while the water is still on its way.
+In January 2026 a [radar level sensor was installed](https://www.ratopati.com/story/535664/radar-level-sensor-installed-to-measure-water-level-in-radhanadi) on the Radha River, a main tributary of the Chaudhar. It sends the water level in real time. The warnings are meant for people downstream in Bedkot, Bhimdatta and Beldandi, while the water is still on its way.[^sensor]
 
 ## Deciding what to do before it happens
 
@@ -55,9 +71,30 @@ In spring 2026 the project [mapped risks and local capacity](https://sudurpashim
 
 I managed and analysed early warning, climate and disaster data. I worked with Community Disaster Management Committees, government agencies and citizen scientists, helped run training on preparedness and anticipatory action, and supported Local Emergency Operations Centers.
 
+## Update, December 2026
+
+The project ended in May 2026, but the river did not stop. In early September heavy rain cut into the bank and [brought down a footbridge over the Chaudhar](https://nmkhabar.com/kanchanpur-flood-bridge-collapse-risk/) between wards 3 and 4, and put the road bridge beside it at risk.
+
+Later that month the national weather service issued [an impact-based forecast for Bedkot](https://www.onlinekhabar.com/2026/09/2024627/continuous-rain-forecast-for-3-days-in-four-municipalities-of-kanchanpur-and-dadeldhura-what-impact-will-it-have-on-which-areas). It named the wards at risk, warned that the Chaudhar would rise, and told farmers to move livestock and wait before harvesting rice. That is the kind of warning people can act on: where, what and what to do.
+
+## Annex: Bedkot and the project in the news
+
+| Date | What happened | Source |
+|---|---|---|
+| July 2024 | Chaudhar floods villages in ward 10, before the project | [Paschim Samachar](https://paschimsamachar.com/news/16201) |
+| August 2025 | 23 citizen scientists trained to measure rainfall | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2025/08/10/100512/) |
+| November 2025 | Citizen scientist conference reviews the monsoon data | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2025/11/23/103345/) |
+| December 2025 | Joint study finds the Radha River suitable for a gauge | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2025/12/12/103478/) |
+| January 2026 | Radar level sensor installed on the Radha River | [Ratopati](https://www.ratopati.com/story/535664/radar-level-sensor-installed-to-measure-water-level-in-radhanadi) |
+| March 2026 | Early action procedures finalised | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2026/03/19/104820/) |
+| May 2026 | Risk mapping completed in wards 4, 9 and 10 | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2026/05/01/106328/) |
+| September 2026 | Impact-based forecast issued for Bedkot | [Online Khabar](https://www.onlinekhabar.com/2026/09/2024627/continuous-rain-forecast-for-3-days-in-four-municipalities-of-kanchanpur-and-dadeldhura-what-impact-will-it-have-on-which-areas) |
+
 ## References
 
 [^dca]: DanChurchAid. [Better prepared for floods](https://www.danchurchaid.org/better-prepared-for-floods). Project page.
+[^flood2024]: Paschim Samachar (12 July 2024). [Report on Chaudhar River flood damage in Chatahari and Nayagaun](https://paschimsamachar.com/news/16201). In Nepali.
+[^sensor]: Pardafas (8 January 2026). [Radar level sensor installed in Radha stream to strengthen flood warning system](https://english.pardafas.com/radar-level-sensor-installed-in-radha-stream-to-strengthen-flood-warning-system/).
 [^smith]: Smith, P. J., Brown, S. and Dugar, S. (2017). [Community-based early warning systems for flood risk mitigation in Nepal](https://nhess.copernicus.org/articles/17/423/2017/). *Natural Hazards and Earth System Sciences*, 17, 423–437.
 [^karnali]: [Cost-benefit analysis of flood early warning system in the Karnali river basin of Nepal](https://www.preventionweb.net/publications/view/70648) (2020). *International Journal of Disaster Risk Reduction*.
 [^soda]: Davids, J. C. et al. (2019). [Soda Bottle Science: citizen science monsoon precipitation monitoring in Nepal](https://doi.org/10.3389/feart.2019.00046). *Frontiers in Earth Science*, 7, 46.
