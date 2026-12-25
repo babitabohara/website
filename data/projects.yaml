@@ -2,11 +2,12 @@
 - id: crop-mapping
   link: "/blog/crop-mapping-satellite-imagery/"
   title: "Crop type classification and mapping with satellite imagery and machine learning"
-  text: "Mapped crop types from Sentinel-1 radar and Sentinel-2 optical imagery, extracting spectral and radar features in Google Earth Engine. Compared the accuracy of seven classifiers to evaluate how well satellite-based approaches monitor agricultural land."
+  text: "Final-year team thesis. Mapped wheat, maize, banana and bare land in Inaruwa Municipality from Sentinel-1 radar and Sentinel-2 optical images, trained on 173 field samples. Compared three machine learning models; Random Forest and CART both reached about 76% overall accuracy."
   facts:
-    - ["Data", "Sentinel-1, Sentinel-2"]
-    - ["Models compared", "Random Forest, SVM, CART, Gradient Boosting, KELM, ANN, MLC"]
-    - ["Tools", "Google Earth Engine"]
+    - ["Location", "Inaruwa, Sunsari"]
+    - ["Completed", "May 2025"]
+    - ["Models compared", "Random Forest, CART, SVM"]
+    - ["Tools", "Google Earth Engine, ArcMap, Python, SW Maps"]
 - id: canal-design
   link: "/blog/canal-design-tarahara/"
   title: "Crop water requirement estimation and canal bed design"

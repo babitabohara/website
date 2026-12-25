@@ -1,69 +1,99 @@
 ---
-title: "Mapping Nepal's crops from space: what radar, optical images and seven models can tell us"
-date: 2025-12-30
-period: "About a project from my agricultural engineering degree, 2021 to 2025"
-description: "How I approached crop classification with Sentinel-1 and Sentinel-2, and how it compares with published studies."
+title: "Mapping crops in Inaruwa from space: what our thesis found"
+date: 2025-05-31
+period: "About my final-year team thesis at Purwanchal Campus, May 2025"
+description: "We combined radar and optical satellite images with field visits, and tested three machine learning models on wheat, maize, banana and bare land."
 tags: ["GIS", "Remote sensing", "Machine learning", "Agriculture"]
 ---
 
-Which crops are growing, and where? The answer helps with irrigation planning, food supply estimates and damage assessment after a flood. In this project I classified and mapped crop types using satellite images and compared seven machine learning models. Here is the approach, next to what other studies have found.
+Which crops are growing, and where? In Nepal that is still mostly answered by visiting fields. For our final-year thesis, five of us tested whether free satellite images could answer it for a whole municipality.[^thesis]
 
-## Two satellites, two kinds of information
+Two of our three models were right about 76% of the time. Where they went wrong turned out to be as useful as where they were right.
 
-**Sentinel-2** records visible and infrared light at up to 10 metres. Healthy plants reflect near-infrared light and absorb red light, which gives the best-known vegetation index:
+## Where we worked
+
+Inaruwa is the headquarters of Sunsari District, in the flat eastern Terai. It covers 77.69 square kilometres. We studied January to May 2025, when wheat and spring maize are the main crops. Banana grows all year in a few places, and some land lies empty.
+
+![Three maps showing the wards of Inaruwa, its place in Sunsari District, and Sunsari's place in Nepal](/images/blog/inaruwa-study-area.jpg "The study area. Map from our thesis, base map © OpenStreetMap contributors.")
+
+## Starting on the ground
+
+A model can only learn from places where the crop is known. We visited fields and drew the outline of each one in the SW Maps app, noting the crop, its growth stage and the field's condition. That gave us 173 samples, all from fields bigger than about 20 by 20 metres. We used 70% to train the models and 30% to test them.
+
+![Satellite view of Inaruwa with small coloured outlines marking surveyed fields of banana, bare land, maize and wheat](/images/blog/inaruwa-field-data.jpg "The fields we surveyed. Map from our thesis.")
+
+## Two kinds of satellite
+
+**Sentinel-1** uses radar, which works through cloud and at night. We used 22 images. Its signal responds to the structure of a crop and the moisture around it.
+
+**Sentinel-2** takes optical images. From these we calculated three indices that respond to greenness and water. The best known is NDVI:
 
 $$NDVI = \frac{NIR - Red}{NIR + Red}$$
 
-**Sentinel-1** carries radar. It sends its own signal and measures what comes back, which depends on plant structure and moisture. Radar works through cloud and at night. That matters in Nepal, where the main growing season is also the monsoon.
+Radar showed why banana is easy to spot. Its dense, permanent canopy reflects a strong signal all season, while wheat, maize and bare land stay lower and closer together until May.
 
-## Does adding radar help?
+![Line chart of radar signal from January to May 2025, with banana well above bare land, maize and wheat](/images/blog/crop-radar-profile.jpg "Average radar signal (VV) for each class. Chart from our thesis.")
 
-It seems obvious that two sensors beat one, but the evidence is more careful. A study of 18 crop types in Ethiopia tested 33 random forest models with different inputs. Accuracy was highest when Sentinel-2's spectral bands were included, and adding Sentinel-1 improved it only slightly.[^ethiopia]
+## Testing three models
 
-Radar may still earn its place where cloud hides the optical images for weeks at a time. The right question is how much it adds for a given place and season, and that has to be tested.
+We ran everything in Google Earth Engine, using a 2020 land cover map from ICIMOD to leave out towns, forest and water.
 
-## A test close to home
-
-A 2025 study mapped wheat across six municipalities in Kailali and Bardiya, in Nepal's western Terai, using Sentinel-2 images from one winter season. It compared Random Forest with a Support Vector Machine (SVM).[^wheat]
-
-{{< bars title="Accuracy of wheat mapping in Kailali and Bardiya" unit="%" max="100" source="Data: Bade et al. (2025). Validation uses places the model was not trained on." >}}
-Random Forest, training | 99
-Random Forest, validation | 86
-SVM, training | 90
-SVM, validation | 72.8
+{{< bars title="Overall accuracy of each model" unit="%" max="100" source="Data: our thesis, 2025." >}}
+CART (one decision tree) | 76.6
+Random Forest (many trees) | 76.3
+Support Vector Machine | 57.2
 {{< /bars >}}
 
-Two things stand out. Random Forest did better here, and both models dropped sharply on places they had not seen. A 99% training score says little about how good the map is.
+The gap between the first two is too small to call a winner. The Support Vector Machine was clearly behind.
 
-The choice of model also changes the answer. Random Forest mapped 254 km² of wheat, and SVM mapped 298 km². Anyone planning grain supply from those two maps would reach different conclusions.
+## Where the map can be trusted
 
-The ranking is not fixed, either. A study in the Indian Himalaya found the two models similar in accuracy, and chose Random Forest mainly because it ran much faster.[^himalaya]
+One overall figure hides a lot. This table asks a more practical question: when the map says a pixel is a certain class, how often is it right?
 
-## The seven models I compared
+| Class | Random Forest | CART | Support Vector Machine |
+|---|---|---|---|
+| Banana | 100% | 100% | 85.7% |
+| Maize | 81.9% | 82.6% | 73.5% |
+| Wheat | 81.7% | 80.3% | 50.5% |
+| Bare land | 65.0% | 66.1% | 55.6% |
 
-I processed the images in Google Earth Engine, extracted spectral and radar features, and compared the accuracy of these classifiers:
+Bare land was the weak point. About a third of what the best models called bare was really something else. Wheat had the opposite problem: when the map said wheat it was usually right, but Random Forest found only 67.5% of the real wheat.
 
-| Model | The idea in one line |
-|---|---|
-| CART | A single decision tree that splits the data step by step |
-| Random Forest | Many trees that vote on the answer |
-| Gradient Boosting | Trees built in turn, each correcting the last |
-| SVM | Finds the boundary with the widest gap between classes |
-| KELM | A fast, kernel-based relative of a neural network |
-| ANN | A neural network that learns layered patterns |
-| MLC | A classical method that picks the statistically most likely class |
+## Which data helped most?
 
-## Reading any crop map
+The two best models gave different answers. Random Forest ranked the optical indices first, with NDVI at the top, but its scores for all six inputs were close together. CART relied most on one radar measure, VH.
 
-These are the questions I would ask of any crop map, including my own:
+Other studies also find that the answer depends on the place and the model. Research in Ethiopia found that adding radar to optical data improved accuracy only slightly.[^ethiopia] A study in Morocco found that combining them helped significantly, and reached 89%.[^morocco]
 
-1. Is the accuracy measured on places the model never saw?
-2. How well does it do for each crop, and not only overall?
-3. How many field points were used, and who collected them?
-4. Would a different model give a very different area?
+## The finished map
+
+![Land cover map of Inaruwa with maize in blue, wheat in purple, bare land in orange, banana in yellow and built-up areas in red](/images/blog/inaruwa-crop-map.jpg "Our final map, which joins the crop classes to the existing land cover. Map from our thesis.")
+
+{{< bars title="Share of Inaruwa by land cover, early 2025" unit="%" max="30" source="Data: our thesis, 2025. Water and shrub, both under 0.1%, are left out." >}}
+Maize | 26.6
+Wheat | 24.1
+Bare land | 22.9
+Built-up | 22.4
+Forest | 2.0
+Banana | 1.9
+{{< /bars >}}
+
+Because the map is about 76% accurate, these shares are estimates and not a crop census.
+
+## What I would do next
+
+- **Cover more than one season.** Our results describe one spring in one municipality, and the models may not work as well elsewhere.
+- **Collect more field data for bare land and wheat,** where the errors were.
+- **Use a newer land cover map.** Ours was from 2020, so it may miss newer buildings.
+- **Try other models.** We recommended ones that follow a crop through time. Researchers comparing four models on the same two satellites got their best result, 96.8%, from a kernel extreme learning machine.[^japan]
+
+## The team
+
+This was joint work by Arbind Singh Kushwaha, Bishwas Dhungana, Dharma Salami Magar, Umesh Rana Magar and me, supervised by Assoc. Prof. Jawed Alam.
 
 ## References
 
+[^thesis]: Kushwaha, A. S., Bohara, B., Dhungana, B., Magar, D. S. and Magar, U. R. (2025). *Crop type classification using satellite imagery and accuracy assessment of machine learning models*. Bachelor's thesis, Department of Agricultural Engineering, Purwanchal Campus, Institute of Engineering, Tribhuvan University, Dharan.
 [^ethiopia]: Eisfelder, C. et al. (2024). [Cropland and crop type classification with Sentinel-1 and Sentinel-2 time series using Google Earth Engine for agricultural monitoring in Ethiopia](https://doi.org/10.3390/rs16050866). *Remote Sensing*, 16(5), 866.
-[^wheat]: Bade, B. et al. (2025). [Temporal Sentinel-2 imagery for wheat mapping and monitoring](https://isprs-annals.copernicus.org/articles/X-G-2025/143/2025/isprs-annals-X-G-2025-143-2025.pdf). *ISPRS Annals*, X-G-2025, 143.
-[^himalaya]: [Using machine learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region](https://arxiv.org/pdf/2203.14673) (2022). arXiv:2203.14673.
+[^morocco]: Moumni, A. and Lahrouni, A. (2021). [Machine learning-based classification for crop-type mapping using the fusion of high-resolution satellite imagery in a semiarid area](https://doi.org/10.1155/2021/8810279). *Scientifica*, 2021.
+[^japan]: Sonobe, R. et al. (2017). [Assessing the suitability of data from Sentinel-1A and 2A for crop classification](https://doi.org/10.1080/15481603.2017.1351149). *GIScience and Remote Sensing*, 54, 918–938.
