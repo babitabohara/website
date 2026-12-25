@@ -29,29 +29,25 @@ Time has a measurable value. A cost-benefit study of the lower Karnali, based on
 
 Those results are from a large river with a long-running system. A small, fast basin gives less time, which makes local measurements more important.
 
-## Measuring the rain
+## A network of people
 
-In August 2025 the project [trained 23 citizen scientists](https://sudurpashimkhabar.com/2025/08/10/100512/) in Bedkot to use a rain gauge, take a reading and report it. IHRR's tools for this kind of work include gauges made from recycled bottles, painted bamboo staffs for reading river level, and a phone app.[^dca]
+In August 2025 the project [trained 23 citizen scientists](https://sudurpashimkhabar.com/2025/08/10/100512/) in Bedkot to use a rain gauge, take a reading and report it by phone. The gauges are made from recycled bottles. That sounds basic, but in a year-long test this kind of gauge read only 2.9% lower than the national standard one.[^soda]
 
-![Three-dimensional map of Bedkot showing rain gauges across the plain and river gauges where streams leave the hills, with photos of volunteers taking readings](/images/blog/bedkot-citizen-scientist-network.jpg "The citizen scientist network in Bedkot. Map by the SMART Project partners: IHRR, DCA, NNSWA, Bedkot Municipality and NetHope.")
+![Three-dimensional map of Bedkot with rain gauge and river gauge locations, and small photos of people reading the gauges](/images/blog/bedkot-citizen-scientist-network.jpg "The citizen scientist network in Bedkot. Rain gauges are spread across the plain, and river gauges sit where streams leave the hills. Poster: SMART Project (IHRR, DCA, NNSWA, NetHope).")
 
-The map shows about 20 rain gauges spread across the plain. The river gauges sit higher up, where the streams leave the hills, because that is where rising water can be seen first.
+The layout matters. Water falling on the hills in the north runs down to the farms and settlements in the south. River gauges near the foot of the hills can show a rise before it reaches the people below.
 
-A gauge made from a recycled bottle can be accurate. In a year-long test in Kathmandu, S4W-Nepal’s design read only 2.9% lower than the national standard gauge.[^soda]
-
-## Rain does not fall evenly
-
-Why use so many gauges in one municipality? This is one month of rainfall across Bedkot, drawn from the gauge readings.
-
-![Three-dimensional surface of monthly rainfall over Bedkot, with two sharp peaks labelled 419 and 421 millimetres and much lower areas nearby](/images/blog/bedkot-monthly-rainfall.jpg "One month of rainfall over Bedkot. Values between gauges are estimated with inverse distance weighting (IDW).")
-
-Two places received about 420 mm. Others, only a few kilometres away, received far less. A single weather station would have reported one number for all of them, and it could have missed the wettest spots completely.
-
-The map needs careful reading too. Between gauges the surface is a calculation, not a measurement. It looks smooth over the northern hills partly because there are few gauges there, so that is where more readings would help most.
-
-## Learning from the season
+## What the gauges showed
 
 The volunteers measured through the monsoon. In November we [reviewed the data together](https://sudurpashimkhabar.com/2025/11/23/103345/), and I presented the project's progress.
+
+This chart shows one month of rain across the municipality. The height of the surface is the rainfall.
+
+![Three-dimensional surface of monthly rainfall over Bedkot, with two sharp peaks of 419 and 421 millimetres in the west and much lower values nearby](/images/blog/bedkot-monthly-rainfall.jpg "Monthly rainfall across Bedkot, estimated between gauges by inverse distance weighting (IDW). Chart: SMART Project.")
+
+The two wettest points received 419 mm and 421 mm. Other places in the same municipality, in the same month, received less than 250 mm. One station could not have shown that. In a drier spot, it would have badly underestimated the rain falling a few kilometres away.
+
+The chart has limits. Between gauges, the values are estimates: the method assumes that nearby places are alike, which can create sharp peaks around single gauges. The surface is most reliable where gauges are close together.
 
 ## Measuring the river
 
@@ -71,29 +67,34 @@ In spring 2026 the project [mapped risks and local capacity](https://sudurpashim
 
 I managed and analysed early warning, climate and disaster data. I worked with Community Disaster Management Committees, government agencies and citizen scientists, helped run training on preparedness and anticipatory action, and supported Local Emergency Operations Centers.
 
-## Update, December 2026
+## Update, December 2026: the river's next test
 
-The project ended in May 2026, but the river did not stop. In early September heavy rain cut into the bank and [brought down a footbridge over the Chaudhar](https://nmkhabar.com/kanchanpur-flood-bridge-collapse-risk/) between wards 3 and 4, and put the road bridge beside it at risk.
+The project ended in May 2026, but the river did not stop.
 
-Later that month the national weather service issued [an impact-based forecast for Bedkot](https://www.onlinekhabar.com/2026/09/2024627/continuous-rain-forecast-for-3-days-in-four-municipalities-of-kanchanpur-and-dadeldhura-what-impact-will-it-have-on-which-areas). It named the wards at risk, warned that the Chaudhar would rise, and told farmers to move livestock and wait before harvesting rice. That is the kind of warning people can act on: where, what and what to do.
+On 6 September the national forecasters [warned of heavy rain](https://www.ratopati.com/story/590238/residents-of-kanchanpurs-riverside-areas-urged-to-be-vigilant) in Bedkot and two neighbouring municipalities, and said small rivers could rise sharply. Bedkot's disaster focal person said police and ward chairs had been told to stand ready. The Chaudhar cut into its bank, [brought down a suspension bridge](https://sudurkhabar.com/archives/382021) between wards 3 and 4, and flooded farmland.
+
+Later that month came [an impact-based forecast for Bedkot](https://www.onlinekhabar.com/2026/09/2024627/continuous-rain-forecast-for-3-days-in-four-municipalities-of-kanchanpur-and-dadeldhura-what-impact-will-it-have-on-which-areas). It named the wards at risk, warned that the Chaudhar could rise, and advised people to move livestock and wait before harvesting rice. A warning like that says where, what and what to do.
+
+The news reports don't say what part the project's gauges or sensor played, so I can't claim they made the difference. They do show that forecasts now reach the municipality and its wards. They also show the limit of a warning: the ward chair said that bridge had been at risk for some time, and the ward could not afford the repairs.
 
 ## Annex: Bedkot and the project in the news
 
 | Date | What happened | Source |
 |---|---|---|
-| July 2024 | Chaudhar floods villages in ward 10, before the project | [Paschim Samachar](https://paschimsamachar.com/news/16201) |
-| August 2025 | 23 citizen scientists trained to measure rainfall | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2025/08/10/100512/) |
-| November 2025 | Citizen scientist conference reviews the monsoon data | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2025/11/23/103345/) |
-| December 2025 | Joint study finds the Radha River suitable for a gauge | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2025/12/12/103478/) |
-| January 2026 | Radar level sensor installed on the Radha River | [Ratopati](https://www.ratopati.com/story/535664/radar-level-sensor-installed-to-measure-water-level-in-radhanadi) |
-| March 2026 | Early action procedures finalised | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2026/03/19/104820/) |
-| May 2026 | Risk mapping completed in wards 4, 9 and 10 | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2026/05/01/106328/) |
-| September 2026 | Impact-based forecast issued for Bedkot | [Online Khabar](https://www.onlinekhabar.com/2026/09/2024627/continuous-rain-forecast-for-3-days-in-four-municipalities-of-kanchanpur-and-dadeldhura-what-impact-will-it-have-on-which-areas) |
+| Jul 2024 | Chaudhar floods ward 10, before the project | [Paschim Samachar](https://paschimsamachar.com/bg/space/16201) |
+| Aug 2025 | 23 citizen scientists trained | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2025/08/10/100512/) |
+| Nov 2025 | Monsoon rainfall data reviewed | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2025/11/23/103345/) |
+| Dec 2025 | Study supports a gauge on the Radha River | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2025/12/12/103478/) |
+| Jan 2026 | Radar level sensor installed | [Ratopati](https://www.ratopati.com/story/535664/radar-level-sensor-installed-to-measure-water-level-in-radhanadi) |
+| Mar 2026 | Early action procedures finalised | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2026/03/19/104820/) |
+| May 2026 | Risks mapped in wards 4, 9 and 10 | [Sudurpaschim Khabar](https://sudurpashimkhabar.com/2026/05/01/106328/) |
+| Sep 2026 | Bridge falls after heavy rain | [Sudur Khabar](https://sudurkhabar.com/archives/382021) |
+| Sep 2026 | Impact-based forecast issued for Bedkot | [Online Khabar](https://www.onlinekhabar.com/2026/09/2024627/continuous-rain-forecast-for-3-days-in-four-municipalities-of-kanchanpur-and-dadeldhura-what-impact-will-it-have-on-which-areas) |
 
 ## References
 
 [^dca]: DanChurchAid. [Better prepared for floods](https://www.danchurchaid.org/better-prepared-for-floods). Project page.
-[^flood2024]: Paschim Samachar (12 July 2024). [Report on Chaudhar River flood damage in Chatahari and Nayagaun](https://paschimsamachar.com/news/16201). In Nepali.
+[^flood2024]: Paschim Samachar (12 July 2024). [Report on Chaudhar River flood damage in Chatahari and Nayagaun](https://paschimsamachar.com/bg/space/16201). In Nepali.
 [^sensor]: Pardafas (8 January 2026). [Radar level sensor installed in Radha stream to strengthen flood warning system](https://english.pardafas.com/radar-level-sensor-installed-in-radha-stream-to-strengthen-flood-warning-system/).
 [^smith]: Smith, P. J., Brown, S. and Dugar, S. (2017). [Community-based early warning systems for flood risk mitigation in Nepal](https://nhess.copernicus.org/articles/17/423/2017/). *Natural Hazards and Earth System Sciences*, 17, 423–437.
 [^karnali]: [Cost-benefit analysis of flood early warning system in the Karnali river basin of Nepal](https://www.preventionweb.net/publications/view/70648) (2020). *International Journal of Disaster Risk Reduction*.
