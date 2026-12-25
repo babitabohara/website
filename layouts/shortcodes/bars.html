@@ -1,0 +1,10 @@
+{{- /* One line per bar:  Label | value   or   Label | low | high   */ -}}
+{{- $max := float (.Get "max") }}{{ $unit := .Get "unit" }}
+<figure class="bars"><p class="title">{{ .Get "title" }}</p><dl>
+{{- range split (trim .Inner "\n ") "\n" }}{{ $p := split . "|" }}{{ $a := trim (index $p 1) " " }}
+{{- if gt (len $p) 2 }}{{ $b := trim (index $p 2) " " }}{{ $l := mul (div (float $a) $max) 70 }}{{ $w := mul (div (sub (float $b) (float $a)) $max) 70 }}
+<div><dt>{{ trim (index $p 0) " " }}</dt><dd><i class="range" style="margin-left:{{ printf "%.1f" $l }}%;width:{{ printf "%.1f" $w }}%"></i><span>{{ $a }} to {{ $b }}{{ $unit }}</span></dd></div>
+{{- else }}
+<div><dt>{{ trim (index $p 0) " " }}</dt><dd><i style="width:{{ printf "%.1f" (mul (div (float $a) $max) 70) }}%"></i><span>{{ $a }}{{ $unit }}</span></dd></div>
+{{- end }}{{ end }}
+</dl>{{ with .Get "source" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}</figure>

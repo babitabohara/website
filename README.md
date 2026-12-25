@@ -13,6 +13,9 @@ Set `draft: true` to save a post without publishing it. To edit a post, open it 
 
 **Photos:** upload to [`static/images/blog`](static/images/blog), then write `![What the photo shows](/images/blog/photo.jpg "Optional caption")`.
 **Cover image:** add `image: "/images/blog/photo.jpg"` and `imageAlt: "What the photo shows"` between the `---` lines.
+**Work period line:** add `period: "About my work on …, July 2025 to May 2026"` to show it under the date.
+**Sources:** write `[^name]` in the text and `[^name]: Author (year). Title.` at the end. They number themselves.
+**Bar chart:** copy a `{{< bars … >}}` block from [`canal-design-tarahara.md`](content/blog/canal-design-tarahara.md) and change the lines.
 **Examples** of headings, tables, code, formulas and Nepali text: [`writing-guide.md`](content/blog/writing-guide.md).
 
 ## Update the profile

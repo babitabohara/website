@@ -1,46 +1,47 @@
 ---
-title: "Mapping crops from space with Sentinel-1 and Sentinel-2"
-date: 2026-12-25T21:45:00+05:45
-description: "Why I combined radar and optical satellite images, and compared seven machine learning models, to map crop types."
+title: "Mapping Nepal's crops from space: what radar, optical images and seven models can tell us"
+date: 2025-12-30
+period: "About a project from my agricultural engineering degree, 2021 to 2025"
+description: "How I approached crop classification with Sentinel-1 and Sentinel-2, and how it compares with published studies."
 tags: ["GIS", "Remote sensing", "Machine learning", "Agriculture"]
 ---
 
-Which crops are growing, and where? The answer helps with irrigation planning, food supply estimates and damage assessment after a flood. Collecting it field by field is slow, so in this project I used satellite images and machine learning to classify and map crop types.
+Which crops are growing, and where? The answer helps with irrigation planning, food supply estimates and damage assessment after a flood. In this project I classified and mapped crop types using satellite images and compared seven machine learning models. Here is the approach, next to what other studies have found.
 
 ## Two satellites, two kinds of information
 
-**Sentinel-2** takes optical images. It records visible and infrared light, with a resolution of up to 10 metres. Healthy plants reflect a lot of near-infrared light and absorb red light, which is the idea behind the best-known vegetation index:
+**Sentinel-2** records visible and infrared light at up to 10 metres. Healthy plants reflect near-infrared light and absorb red light, which gives the best-known vegetation index:
 
 $$NDVI = \frac{NIR - Red}{NIR + Red}$$
 
-**Sentinel-1** carries radar. It sends out its own signal and measures what comes back, which depends on things like plant structure and moisture.
+**Sentinel-1** carries radar. It sends its own signal and measures what comes back, which depends on plant structure and moisture. Radar works through cloud and at night. That matters in Nepal, where the main growing season is also the monsoon.
 
-Optical images are rich in detail, but clouds block them. In Nepal the main growing season is also the monsoon, so that is a real limit. Radar works through cloud and at night. Using both gives a model more to learn from.
+## Does adding radar help?
 
-## From images to a map
+It seems obvious that two sensors beat one, but the evidence is more careful. A study of 18 crop types in Ethiopia tested 33 random forest models with different inputs. Accuracy was highest when Sentinel-2's spectral bands were included, and adding Sentinel-1 improved it only slightly.[^ethiopia]
 
-I processed the images in Google Earth Engine, which runs the analysis on Google's servers, so there was no need to download large files. The workflow has four main steps:
+Radar may still earn its place where cloud hides the optical images for weeks at a time. The right question is how much it adds for a given place and season, and that has to be tested.
 
-1. Collect the images for the area and season, and prepare them
-2. Extract features, such as spectral bands, vegetation indices and radar values
-3. Train a model on places where the crop is already known
-4. Apply it to the whole area, then check it against known places it has not seen
+## A test close to home
 
-This short example shows the idea in Python. It is simplified, and is not the project code.
+A 2025 study mapped wheat across six municipalities in Kailali and Bardiya, in Nepal's western Terai, using Sentinel-2 images from one winter season. It compared Random Forest with a Support Vector Machine (SVM).[^wheat]
 
-```python
-s2 = (ee.ImageCollection("COPERNICUS/S2_SR_HARMONIZED")
-      .filterBounds(area)
-      .filterDate(start, end)
-      .filter(ee.Filter.lt("CLOUDY_PIXEL_PERCENTAGE", 20))
-      .median())
+{{< bars title="Accuracy of wheat mapping in Kailali and Bardiya" unit="%" max="100" source="Data: Bade et al. (2025). Validation uses places the model was not trained on." >}}
+Random Forest, training | 99
+Random Forest, validation | 86
+SVM, training | 90
+SVM, validation | 72.8
+{{< /bars >}}
 
-ndvi = s2.normalizedDifference(["B8", "B4"]).rename("NDVI")
-```
+Two things stand out. Random Forest did better here, and both models dropped sharply on places they had not seen. A 99% training score says little about how good the map is.
 
-## Comparing seven models
+The choice of model also changes the answer. Random Forest mapped 254 km² of wheat, and SVM mapped 298 km². Anyone planning grain supply from those two maps would reach different conclusions.
 
-I compared the accuracy of seven classifiers:
+The ranking is not fixed, either. A study in the Indian Himalaya found the two models similar in accuracy, and chose Random Forest mainly because it ran much faster.[^himalaya]
+
+## The seven models I compared
+
+I processed the images in Google Earth Engine, extracted spectral and radar features, and compared the accuracy of these classifiers:
 
 | Model | The idea in one line |
 |---|---|
@@ -52,10 +53,17 @@ I compared the accuracy of seven classifiers:
 | ANN | A neural network that learns layered patterns |
 | MLC | A classical method that picks the statistically most likely class |
 
-Comparing models on the same data matters because no single one is best everywhere. The result depends on the crops, the season, the features and the quality of the field data.
+## Reading any crop map
 
-## Reading accuracy carefully
+These are the questions I would ask of any crop map, including my own:
 
-One overall accuracy figure can hide a lot. If most of an area is one crop, a model can score well by getting that crop right and missing the rest. It helps to look at each crop separately, and ask two questions: how much of the real crop did the map find, and how much of what it labelled as that crop was correct?
+1. Is the accuracy measured on places the model never saw?
+2. How well does it do for each crop, and not only overall?
+3. How many field points were used, and who collected them?
+4. Would a different model give a very different area?
 
-Field data is just as important. A model can only learn the difference between two crops if the examples it is given are right.
+## References
+
+[^ethiopia]: Eisfelder, C. et al. (2024). [Cropland and crop type classification with Sentinel-1 and Sentinel-2 time series using Google Earth Engine for agricultural monitoring in Ethiopia](https://doi.org/10.3390/rs16050866). *Remote Sensing*, 16(5), 866.
+[^wheat]: Bade, B. et al. (2025). [Temporal Sentinel-2 imagery for wheat mapping and monitoring](https://isprs-annals.copernicus.org/articles/X-G-2025/143/2025/isprs-annals-X-G-2025-143-2025.pdf). *ISPRS Annals*, X-G-2025, 143.
+[^himalaya]: [Using machine learning to generate an open-access cropland map from satellite images time series in the Indian Himalayan Region](https://arxiv.org/pdf/2203.14673) (2022). arXiv:2203.14673.

@@ -1,36 +1,62 @@
 ---
-title: "What I learned surveying streams in the Kathmandu Valley"
-date: 2026-12-25T21:30:00+05:45
-description: "From stream banks to maps and Python: my internship with Smartphones For Water Nepal."
+title: "What the land does to a stream: surveying water in the Kathmandu Valley"
+date: 2025-02-28
+period: "About my internship at S4W-Nepal, January to February 2025"
+description: "What research says about land use and water quality in the valley, and what I learned collecting that kind of data."
 tags: ["Water", "GIS", "Citizen science"]
 ---
 
-In January and February 2025 I was a Research Intern at Smartphones For Water Nepal (S4W-Nepal) in Lalitpur. S4W-Nepal works with young researchers, citizen scientists and mobile phones to [fill gaps in water data](https://repository.tudelft.nl/record/uuid:9d6f4c39-2439-46cc-bf1a-ba42674bd101). It was my introduction to how environmental data is made, from the stream bank to the final map.
+In January and February 2025 I was a Research Intern at Smartphones For Water Nepal (S4W-Nepal) in Lalitpur. I collected water data and surveyed streams and the land beside them. This post looks at why those two things are recorded together, and how good the data can be when many people help to collect it.
 
-## In the field
+## Clean at the top, impaired at the bottom
 
-I collected water data and surveyed streams and the land around them in the Kathmandu Valley.
+The clearest evidence I know comes from a 2018 study of nine perennial watersheds in the valley, measured at 38 places before and during the monsoon.[^landuse]
 
-The land matters as much as the water. A stream passing through forest, farmland and then dense housing changes along the way. [Research in the valley](https://pmc.ncbi.nlm.nih.gov/articles/PMC5913389) has linked land use to water quality, which is why a survey records what is beside the stream as well as what is in it.
+- In six of the nine watersheds, the upstream site was close to natural.
+- In all nine, the downstream site fell in the most impaired class.
+- Built land had the strongest link with poor water quality.
 
-## Better forms, better data
+![Two maps of the Kathmandu Valley showing its streams, 38 measurement points and the area draining to each point](/images/blog/kathmandu-valley-stream-sites.jpg "The 38 measurement sites and the land that drains to each one. Figure 2 from Davids et al. (2018), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).")
 
-I designed and set up digital survey forms in KoboToolbox. A form looks like a small thing, but it decides the quality of everything after it. A few habits help:
+About a quarter of the valley was built land when the study was done.
 
-- Use fixed choices where possible, so answers can be compared
-- Set limits on number fields, so a slipped decimal point is caught on the spot
+{{< bars title="Land cover in the Kathmandu Valley" unit="%" max="50" source="Data: Davids et al. (2018), from a 2015 satellite image." >}}
+Agriculture | 41
+Natural | 33
+Built | 26
+{{< /bars >}}
+
+The season matters too. Before the monsoon, streams carried on average only about 11% of their monsoon flow. With less water to dilute waste, oxygen fell below 2 mg/l in six watersheds, which is too low for most fish.
+
+So a survey that records only the water misses half the story. The other half is on the banks and upstream.
+
+## Can volunteers collect reliable data?
+
+S4W-Nepal's approach depends on young researchers, citizen scientists and phones. A fair question is whether the results can be trusted. The team tested this during the 2018 monsoon, when 154 citizen scientists made 6,656 rainfall measurements with gauges made from used soft drink bottles.[^soda]
+
+![A rain gauge made from a clear plastic bottle and a ruler, a row of gauges on a rooftop, and a phone screen for entering the reading](/images/blog/soda-bottle-rain-gauge.jpg "A bottle gauge, gauges on the S4W-Nepal roof, and the phone form used to send a reading. Figure 2 from Davids et al. (2019), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).")
+
+Over a year, the bottle gauge read 2.9% lower than the standard gauge used by Nepal's Department of Hydrology and Meteorology. Each one cost less than one US dollar.
+
+The equipment was not the main weakness. About 9% of the readings needed correcting, and more than half of those errors came from reading the curved water surface at the wrong level. Because each entry came with a photo, the team could find and fix them.
+
+## What that means for a survey form
+
+I designed and set up digital survey forms in KoboToolbox. The study's lesson applies directly: expect mistakes, and build the form so they can be caught.
+
+- Ask for a photo with every reading
 - Record location and time automatically
-- Ask for a photo, which can settle doubts later
-- Test the form outdoors before relying on it
+- Set limits on number fields, so a slipped decimal point is rejected
+- Use fixed choices where possible, so answers can be compared
+- Show volunteers how to read a gauge at eye level
+
+I also helped train volunteers to collect data on their phones.
 
 ## From points to maps
 
-Back at the desk I used QGIS to map watershed conditions, land-use patterns and the distribution of water resources. A table of readings can tell you that one site is worse than another. A map can suggest why, because you see what lies upstream.
+In QGIS I mapped watershed conditions, land-use patterns and the distribution of water resources. In Python I cleaned, visualised and reported the data. A table can show that one site is worse than another. A map can suggest why, because it shows what lies upstream.
 
-I used Python to clean, visualise and report the data. Cleaning took patience: checking units, spotting duplicates and deciding what to do about missing values.
+## References
 
-## Training volunteers
-
-I also helped train volunteers to collect environmental data on their phones. Good training explains why a step matters, so that people take the same care when nobody is watching.
-
-That lesson stayed with me. A few months later I was working with [citizen scientists measuring rainfall in Bedkot](/blog/flood-early-warning-bedkot/), where local readings support flood early warning.
+[^landuse]: Davids, J. C. et al. (2018). [Quantifying the connections: linkages between land-use and water in the Kathmandu Valley, Nepal](https://pmc.ncbi.nlm.nih.gov/articles/PMC5913389). *Environmental Monitoring and Assessment*, 190, 304.
+[^soda]: Davids, J. C. et al. (2019). [Soda Bottle Science: citizen science monsoon precipitation monitoring in Nepal](https://doi.org/10.3389/feart.2019.00046). *Frontiers in Earth Science*, 7, 46.
