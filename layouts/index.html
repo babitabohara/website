@@ -65,16 +65,17 @@
 {{- with hugo.Data.news }}
 <section id="news" class="band"><div class="wrap block">
   <h2>In the news</h2>
-  <p class="lead">Coverage of my work in {{ .paper }}, a news outlet in Sudurpashchim Province. Articles are in Nepali.</p>
+  <p class="lead">News coverage of my work and the SMART Project. Articles are in Nepali.</p>
   <ol class="timeline">
     {{- range .items }}
     <li{{ if .featured }} class="featured"{{ end }}>
-      <time datetime="{{ time.Format "2006-01-02" .date }}">{{ time.Format "2 January 2006" .date }}</time>
+      <time datetime="{{ time.Format "2006-01-02" .date }}">{{ time.Format "2 January 2006" .date }}<span>{{ .outlet }}</span></time>
       <div>
         <h3><a href="{{ .url }}" rel="noopener">{{ .title }}</a></h3>
         <p class="nepali" lang="ne">{{ .headline }}</p>
         {{ with .text }}<p>{{ . }}</p>{{ end }}
         <p class="kind">{{ if .featured }}Features me as Field Officer{{ else }}SMART Project coverage{{ end }}</p>
+        {{ with .also }}<p class="also">Also in {{ range $i, $a := . }}{{ if $i }}, {{ end }}<a href="{{ $a.url }}" rel="noopener">{{ $a.name }}</a>{{ end }}</p>{{ end }}
       </div>
     </li>
     {{- end }}

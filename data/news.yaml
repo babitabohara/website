@@ -1,27 +1,44 @@
 # The "In the news" timeline. Newest first.
 # featured: true  = the article names Babita. Leave it out for coverage of her project.
-paper: "Sudurpaschim Khabar"
+# also: other outlets that ran the same story.
 items:
   - date: 2026-05-01
+    outlet: "Sudurpaschim Khabar"
     title: "Risk mapping and capacity analysis completed in three Bedkot wards"
     headline: "वेदकोटका तीन वडामा जोखिम नक्सांकन तथा क्षमता विश्लेषण सम्पन्न"
     url: "https://sudurpashimkhabar.com/2026/05/01/106328/"
   - date: 2026-03-19
+    outlet: "Sudurpaschim Khabar"
     title: "Workshop in Bedkot validates forecast-based early action procedures"
     headline: "कञ्चनपुरको वेदकोटमा पूर्वानुमानमा आधारित ‘पूर्वकार्य कार्यविधि’ प्रमाणीकरण कार्यशाला सम्पन्न"
     url: "https://sudurpashimkhabar.com/2026/03/19/104820/"
+  - date: 2026-01-08
+    outlet: "Ratopati"
+    title: "Radar sensor installed to measure water level in the Radha River"
+    headline: "राधानदीमा जलस्तर मापन गर्ने ‘रडार लेभल सेन्सर’ जडान"
+    url: "https://www.ratopati.com/story/535664/radar-level-sensor-installed-to-measure-water-level-in-radhanadi"
+    also:
+      - name: "Sudur Times"
+        url: "https://sudurtimes.com/archives/78308"
+      - name: "Attariya News"
+        url: "https://attariyanews.com/archives/70070"
+      - name: "Sarthak Online"
+        url: "https://sarthakonline.com/2026/01/08/%e0%a4%b0%e0%a4%be%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%a6%e0%a5%80%e0%a4%ae%e0%a4%be-%e0%a4%ac%e0%a4%be%e0%a4%a2%e0%a5%80-%e0%a4%aa%e0%a5%82%e0%a4%b0%e0%a5%8d%e0%a4%b5%e0%a4%b8%e0%a5%82%e0%a4%9a%e0%a4%a8/"
   - date: 2025-12-12
+    outlet: "Sudurpaschim Khabar"
     title: "Sensor-equipped river gauge planned for the Radha River"
     headline: "प्रविधि जोडिँदै चौधर जलाधार: राधा नदीमा सेन्सरयुक्त अत्याधुनिक ‘रिभर गेज’ राखिने"
     url: "https://sudurpashimkhabar.com/2025/12/12/103478/"
   - date: 2025-11-23
     featured: true
+    outlet: "Sudurpaschim Khabar"
     title: "Citizen scientist conference held in Bedkot"
     headline: "कञ्चनपुरको वेदकोटमा नागरिक वैज्ञानिक सम्मेलन सम्पन्न: वर्षा मापनमा नागरिकको सक्रिय भूमिकाको प्रशंसा"
     text: "I presented the SMART Project’s aims and progress, and thanked the citizen scientists who had measured rainfall through the monsoon."
     url: "https://sudurpashimkhabar.com/2025/11/23/103345/"
   - date: 2025-08-10
     featured: true
+    outlet: "Sudurpaschim Khabar"
     title: "Citizen scientists trained to monitor rainfall in Bedkot"
     headline: "वेदकोटमा वर्षा निगरानीका लागि नागरिक वैज्ञानिक अभिमुखीकरण कार्यक्रम सम्पन्न"
     text: "I explained the SMART Project’s aims and plans at an orientation for 23 citizen scientists, and how it could help Bedkot respond to floods and drought over the long term."
